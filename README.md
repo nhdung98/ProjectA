@@ -16,7 +16,7 @@ Official training is complete on Windows for batch `windows-official-01`: 24 con
 
 Start with [Notebook 02](notebooks/02_protocol2_results_dashboard.ipynb) for saved aggregate tables and figures viewable on GitHub. The standalone HTML is the preferred interactive presentation: it provides a configuration explorer and PNG downloads without Jupyter. Obtain the reviewed `report.html` and `report_provenance.json` from the team's approved distribution location, or generate them using the [dashboard guide](docs/protocol2_dashboard.md). No hosted report or release download is assumed to exist yet.
 
-Reporting tests pass on macOS; the user has manually verified the HTML selector and figure downloads there. Windows **reporting** reproduction and independent scientific peer review remain pending. The [Model Selection Report](reports/protocol2_model_selection.md) proposes a provisional baseline and comparators for Protocol 3.0; no new protocol or implementation is approved by that recommendation.
+Reporting tests pass on macOS; Windows reporting reproduction and independent scientific peer review remain pending. The [Model Selection Report](reports/protocol2_model_selection.md) proposes a provisional baseline and comparators; that recommendation is distinct from Protocol 3.0's frozen implementation.
 
 ## Protocol 3.0 results
 

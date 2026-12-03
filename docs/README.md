@@ -11,6 +11,7 @@ Start with the [Protocol 3.0 proposal](protocol_3.0_proposal.md). Supporting mat
 - [Run guide](protocol3_runbook.md): commands for each member and for the analyst.
 - [Round A reports](../reports/protocol3/roundA/screening.md): screening and comparison results.
 - [Expansion review](../reports/protocol3/roundA-post-expansion/review.md): follow-up evaluation and validation.
+- [Additional member 1 snapshot](../experiments/p3.0/roundA/member1-prerelease-8f7c53c/README.md) and [member 3 runs](../experiments/p3.0/roundA/member3-additional-finalized/README.md): separate artifacts retained for provenance comparisons.
 
 Background and presentations:
 
