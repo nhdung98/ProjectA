@@ -35,7 +35,9 @@ The original inputs are included in `data/raw/`. Preparation creates `data/proce
 
 ## Where things live
 
-| Location | Purpose |
+New to the biology, data, or statistics terms? The [glossary](docs/glossary.md) explains every term used in this repository in plain language.
+
+## Where things live
 | --- | --- |
 | [docs/](docs/README.md) | Current experiment instructions |
 | `configs/pca_order.json` | Current assignments and search settings |
