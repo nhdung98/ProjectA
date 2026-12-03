@@ -18,9 +18,15 @@ Start with [Notebook 02](notebooks/02_protocol2_results_dashboard.ipynb) for sav
 
 Reporting tests pass on macOS; the user has manually verified the HTML selector and figure downloads there. Windows **reporting** reproduction and independent scientific peer review remain pending. The [Model Selection Report](reports/protocol2_model_selection.md) proposes a provisional baseline and comparators for Protocol 3.0; no new protocol or implementation is approved by that recommendation.
 
+## Protocol 3.0 results
+
+Protocol 3.0 benchmarks 13 pipelines under one nested cross-validation design, with pipeline selection inside inner CV (META-SELECT). Read the [proposal](docs/protocol_3.0_proposal.md), [nested-CV diagram](docs/nested_cv_diagram.md), and [run guide](docs/protocol3_runbook.md). The example results are simulated; actual Round A reports are linked from [the experiment index](docs/README.md).
+
+P2 and P3 use distinct methods and result sets. Treat the P2 official aggregates and P3 Round A screening/expansion reports as separate evidence in presentations; do not combine their scores.
+
 ## Workflow and repository map
 
-Windows training → validated aggregate evidence → read-only reporting → Jupyter analysis and a separately exported HTML report. The reporting layer does not retrain models or regenerate predictions. Notebook Run All displays analysis; HTML export is opt-in. This integrated branch includes the original official ZIP and aggregate tables in [results/protocol2/windows-official-01/](results/protocol2/windows-official-01/). Notebook 02 uses that ZIP directly; no manual evidence copy or branch merge is needed. Clone normally (not shallow or single-branch) so the exact original results commit remains available for provenance verification.
+Protocol 2.0 training produces validated aggregate evidence for read-only reporting; Notebook 02 uses the included official ZIP and aggregate tables in [results/protocol2/windows-official-01/](results/protocol2/windows-official-01/). The reporting layer does not retrain models. Notebook Run All displays analysis; HTML export is opt-in. Clone normally (not shallow or single-branch) to retain provenance history.
 
 | Location | Purpose |
 | --- | --- |
@@ -32,10 +38,20 @@ Windows training → validated aggregate evidence → read-only reporting → Ju
 | `notebooks/02_protocol2_results_dashboard.ipynb` | Official aggregate analysis with reviewed saved outputs |
 | `results/protocol2/windows-official-01/` | Included official aggregate CSVs, original ZIP and unchanged validation metadata |
 | `results/dashboards/` | Local generated HTML, provenance and PNGs; excluded from source commits |
+| `src/p3/` | Protocol 3.0 execution, analysis, and final-model commands |
+| `results/p3/` and `reports/protocol3/` | Protocol 3.0 member submissions, logs, and Round A reports |
+| `src/experiments/pca_order.py` | Separate PCA-order experiment runner |
+| `archive/week02/` | PCA-order experiment instructions and historical submission material |
 | `tests/` | Workflow and reporting tests; authentic reporting checks require the official ZIP |
 | `archive/week01/`, `reports/` | Historical submissions, validation records and scientific reports |
 
+For Protocol 3.0, members use the leader-assigned reviewed revision; `python -m src.p3 run` creates a result ZIP and terminal log. Follow the [Protocol 3.0 run guide](docs/protocol3_runbook.md) for setup and submissions. Shared inputs and frozen patient folds are under `data/` and `results/splits/`.
+
 The training CLI is `python -m src.experiments.workflow`. It preserves nine required run artifacts, validates predictions independently and builds consolidated evidence. Read the [workflow guide](docs/protocol2_workflow.md) for run/resume, validation and private exports, or the [Windows operator guide](docs/protocol2_windows.md). Do not rerun the completed official batch merely to view results.
+
+## Earlier rounds
+
+The original SVM implementation remains runnable through `python -m src.experiments.svm`; its submission history is in [archive/week01](archive/week01/README.md). PCA-order is a separate experiment, with its runner retained as `python -m src.experiments.pca_order` and its instructions in [archive/week02](archive/week02/docs/pca_order_experiment.md). Keep these results separate from Protocol 2.0 and Protocol 3.0 evidence.
 
 ## Development setup
 
@@ -53,7 +69,7 @@ Preparation refuses overwrites and publishes CRLF TSVs only after verifying the 
 
 For reporting, use the separate environment and exact commands in the [dashboard guide](docs/protocol2_dashboard.md). Training-workflow tests use `.venv/bin/python -m unittest discover -s tests -v`; reporting-only tests should use the dedicated reporting environment and official-ZIP variable documented there. The EDA notebook has separate optional notebook dependencies.
 
-The retained [PCA-order workflow](docs/pca_order_experiment.md) is a separate experiment round, not evidence of an approved future protocol. Its CSV-only results are not official dashboard inputs. Legacy SVM commands remain available; historical folders retain their original provenance and are excluded from new-workflow validation.
+PCA-order is a distinct experiment round, not an input to Protocol 2.0 or Protocol 3.0 validation. Keep its CSV results and historical submissions separately identified.
 
 Read [data provenance](DATA_SOURCES.md) and the [supplied data notice](DATA_LICENSE.txt). Clinical columns and identifiers are excluded from predictors; repeated gene records remain separate features. Training locks pin versions rather than platform-specific wheel hashes; each batch records its environment and code provenance. Keep patient-level data and private run evidence out of externally shared reporting artifacts.
 

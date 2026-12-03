@@ -13,3 +13,4 @@ requirements-experiments.txt text eol=lf
 configs/*.yaml text eol=lf
 requirements.txt text eol=lf
 requirements-protocol2-lock.txt text eol=lf
+requirements-protocol3.txt text eol=lf
