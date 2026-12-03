@@ -1,0 +1,36 @@
+{
+  "pipeline": "P03",
+  "code_commit": "02f49276987a63d9f26df0f83f41375d961861c8",
+  "predictions_source": {
+    "ref": "origin/results/member1-roundB",
+    "commit": "ddea98ee6c915fe072ebe9f6827748852a409e80",
+    "path": "results/p3/submissions/member1/roundB-member1-20261106T052411Z-dd332f58.zip"
+  },
+  "analysis": {
+    "summary.json": "8029d2722a1e12b563acea5cca81daea93c525795de1c8d479c1abc6fc5c17d3",
+    "ablations.csv": "316dcf89ecb8a331dec75786abf8bfe988fa008837b45df903e65b2bd0db6d05",
+    "sources.json": "c39a656077d5c9b43f51dd13ec8eee4188ed6870374b7d969926c7c2ea3344ab"
+  },
+  "roles": {
+    "genes": "app/assets/genes.tsv",
+    "predictions": "app/assets/roundB_predictions.csv",
+    "results": "app/assets/results.json",
+    "patients": "app/assets/patient_predictions.json",
+    "fingerprints": "app/assets/training_fingerprints.json",
+    "example": "app/assets/example_rsem.tsv",
+    "model": "experiments/p3.0/final/P03/model.joblib",
+    "card": "experiments/p3.0/final/P03/model_card.json",
+    "features": "experiments/p3.0/final/P03/input_features.txt"
+  },
+  "files": {
+    "app/assets/example_rsem.tsv": "fec9b51701b51dd3f3a958e17fd35aa9909c3a45f941bf0a167658993ba0b64f",
+    "app/assets/genes.tsv": "0d17edebaf023476eedfd181b66f369953ef47f0471f1f2dbeb8c5101da36385",
+    "app/assets/patient_predictions.json": "13a26b8487daaf79e32dccc7f5c634e6e5cebca2885428aeb69292ccc6f001e0",
+    "app/assets/results.json": "8bb42b28eb233bfd900dc851133b2909aeccf3e0003c27fe037dc05a1b6bb5a0",
+    "app/assets/roundB_predictions.csv": "d551fcb0c3177134c4273cba27f972deeff652d930245bd48a79b0ba18cd8bd2",
+    "app/assets/training_fingerprints.json": "1bc3a9adad03bc39789bca3bb66f26a601bbd7f5cdf6ec0909ca1f1d2bf1c69e",
+    "experiments/p3.0/final/P03/input_features.txt": "30bd52d04aa38f80dc34be37ef20ba603a7256124f491fe01a01b4018ab5b7af",
+    "experiments/p3.0/final/P03/model.joblib": "63ac6cf4858f66be62ad59b371a65dc77aa6c09edaaf8ecd75ce6b81de3d9fb3",
+    "experiments/p3.0/final/P03/model_card.json": "2aa4604f3608c5e05bbbfd7310c80d2cc58a3abde1d0c083f0a04715dc3bd768"
+  }
+}

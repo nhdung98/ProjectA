@@ -35,3 +35,17 @@ results/splits/*
 /reports/validation/
 /docs/svm_validation.md
 .DS_Store
+
+# Demo app: generated, patient-level and build output (see app/build_assets.py)
+app/web/public/data/
+app/web/node_modules/
+app/web/dist/
+app/assets/
+
+# Local toolchain (uv, Python 3.12) and model bundles
+.tools/
+experiments/p3.0/final/
+*.tsbuildinfo
+# Local, unreviewed run of the Round B analysis (see app/run_analysis.py)
+experiments/p3.0/roundB/submitted/
+experiments/p3.0/roundB/analysis/
