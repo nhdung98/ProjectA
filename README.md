@@ -51,3 +51,4 @@ The SVM code from protocol 2.0 remains runnable through `python -m src.experimen
 Run the checks with `python -m unittest discover -s tests -v`. For guided exploration, install `requirements-notebooks.txt` and open [the notebook](notebooks/01_data_exploration.ipynb).
 
 [Data sources](DATA_SOURCES.md) and [the supplied dataset notice](DATA_LICENSE.txt) document the inputs. Repeated gene records remain separate features; clinical columns are not model inputs. `configs/data.yaml` uses JSON syntax, which is valid YAML. The requirements files pin direct dependencies, not a complete environment lock.
+# cos40005
