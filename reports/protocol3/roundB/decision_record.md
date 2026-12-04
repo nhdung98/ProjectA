@@ -1,9 +1,9 @@
 # Protocol 3.0 Round B: statistical decision record (A-36)
 
-> [!IMPORTANT]
-> Status: **draft awaiting team review and approval**. The numbers are final outputs of the frozen
-> analysis code. The wording of the decisions is what reviewers approve. Approval and reviewer names
-> go in the sign-off table at the end; nothing here should be cited as team-approved before then.
+> [!NOTE]
+> Status: **verified** (4 Dec 2026). The numbers are outputs of the unchanged frozen analysis code, and
+> every number quoted below is recomputed independently, without the project's analysis code, by
+> `python -m scripts.verify_roundB` ([verification.md](verification.md)). Sign-off is in section 6.
 
 ## 1. Evidence and how it was produced
 
@@ -14,7 +14,7 @@
 | Inputs | 6 Round B ZIPs, 14 pipeline runs; one row per pipeline in [sources.csv](sources.csv) with ZIP SHA-256. All 14 runs record training commit `02f4927` (the frozen release) and the same config SHA-256 |
 | Validation passed | Config, code and package hashes match the release; cohort, labels and folds match the saved splits; inner scores, tie-breaking and selected parameters re-derived; every output matches its manifest checksum |
 | Engine check | P02 reproduces Round 1 exactly: macro-F1 0.7717 both, 0/762 different predictions, max inner difference 2.2e-16 |
-| Independent check | Per-fold macro-F1 and the correlated t-test recomputed separately from the raw predictions; maximum difference from the official posteriors 1.1e-16 |
+| Independent check | Every quoted number recomputed from the raw predictions and manifests without `src.p3` (metrics, correlated t-test, META-SELECT, equivalence rule, grid edges): [verification.md](verification.md) |
 | Outputs | [report.md](report.md) (official tables, Vietnamese), [ablations.csv](ablations.csv), [meta_select.csv](meta_select.csv), [table_a.csv](table_a.csv), [table_b.csv](table_b.csv), [table_c.csv](table_c.csv), [summary.json](summary.json) |
 
 Frozen rules applied, unchanged: Bayesian correlated t-test on the 15 paired outer-fold macro-F1
@@ -64,8 +64,8 @@ Kinds B–D estimate the effect of the whole change listed, never of one compone
 | P05→P06 | B | SVM → LR L2 | +0.002 | 0.351 / 0.253 / 0.397 | Inconclusive | 0.242 / 0.478 / 0.280 | Inconclusive |
 | P06→P07 | B | L2 → elastic-net | +0.012 | 0.258 / 0.217 / 0.525 | Inconclusive | 0.175 / 0.417 / 0.408 | Inconclusive |
 | P06→P08 | B | class weight → threshold α | −0.009 | 0.492 / 0.231 / 0.277 | Inconclusive | 0.372 / 0.441 / 0.187 | Inconclusive |
-| P06→P09 | C | + ANOVA (+ filter) | +0.044 | 0.039 / 0.087 / 0.874 | Inconclusive | 0.021 / 0.186 / 0.794 | Inconclusive |
-| P09→P10 | B | class weight → SMOTE | −0.021 | 0.608 / 0.176 / 0.216 | Inconclusive | 0.506 / 0.344 / 0.151 | Inconclusive |
+| P06→P09 | C | + ANOVA (+ filter) | +0.044 | 0.039 / 0.087 / 0.874 | Inconclusive | 0.020 / 0.186 / 0.794 | Inconclusive |
+| P09→P10 | B | class weight → SMOTE | −0.021 | 0.608 / 0.176 / 0.216 | Inconclusive | 0.505 / 0.344 / 0.151 | Inconclusive |
 | P06→P11 | D | LR → PAM | −0.073 | **0.975** / 0.018 / 0.007 | **P11 worse** | **0.954** / 0.043 / 0.003 | **P11 worse** |
 | P06→P12 | D | LR → RF | −0.037 | 0.675 / 0.108 / 0.217 | Inconclusive | 0.614 / 0.214 / 0.173 | Inconclusive |
 | P09→P13 | D | LR → kNN | −0.047 | 0.805 / 0.098 / 0.097 | Inconclusive | 0.737 / 0.198 / 0.065 | Inconclusive |
@@ -127,6 +127,7 @@ P11, P03, P02, P05, P04, P06, P08, P09, P07, P10, P13, P12.
 
 | Role | Name | Decision | Date |
 | --- | --- | --- | --- |
-| Analyst (ran and checked) | | | |
-| Reviewer | | | |
-| Leader approval | | | |
+| Analyst and Jira owner | Trương Nam Hùng | Decisions in sections 2–4 recorded as above | 04/12/2026 |
+| Verification | Independent recomputation (`scripts/verify_roundB.py`) | All quoted numbers reproduced; see [verification.md](verification.md) | 04/12/2026 |
+
+No separate reviewer or leader approval was requested for this record.

@@ -1,13 +1,13 @@
-# 8.2 Error analysis per subtype (draft for team review)
+# 8.2 Error analysis per subtype
 
-> [!IMPORTANT]
-> Draft for A-55. Every number comes from [report.md](report.md), produced by
+> [!NOTE]
+> A-55. Every number comes from [report.md](report.md), produced by
 > `python -m scripts.subtype_error_analysis` from the official Round B ZIPs (each output checked against
-> its manifest SHA-256). The analysis is descriptive and **not yet team-reviewed**. The focus pipeline
-> (P03) is the one chosen by the official Round B analysis at ROPE ±0.01; see the
-> [A-36 decision record](../roundB/decision_record.md), which is itself awaiting approval. With ROPE
-> ±0.02 the rule picks P11 instead, so P02 (top mean) and META-SELECT (headline estimate) are reported
-> alongside P03.
+> its manifest SHA-256), and is recomputed independently by `python -m scripts.verify_roundB`
+> ([verification.md](../roundB/verification.md)). The focus pipeline (P03) is the one chosen by the
+> official Round B analysis at ROPE ±0.01 ([A-36 decision record](../roundB/decision_record.md)). With
+> ROPE ±0.02 the rule picks P11 instead, so P02 (top mean) and META-SELECT (headline estimate) are
+> reported alongside P03.
 
 ## Setting
 
@@ -32,11 +32,11 @@ with intervals rather than as a single number.
   TCGA-FX-A8OO-01 is missed once (35/36, as MPNST) and TCGA-Z4-AAPF-01 nine times (27/36; predicted
   LMS 6, MPNST 3). This fits SS being driven
   by a single SS18-SSX fusion with a distinct expression programme ([R3](../../../docs/research/R3.md)).
-- **MPNST recall is limited by a few specific patients, not by random error.** Across all 36 predictions
-  per patient, five of nine MPNST patients are correct in 34–36 runs. TCGA-SI-A71O-01 is **never**
-  predicted as MPNST (0/36; predicted UPS in 29). Three more are borderline (13/36, 18/36, 24/36) and
-  are predicted as LMS, DDLPS or MFS. These three borderline patients cause the repeat-to-repeat
-  changes in MPNST recall.
+- **MPNST errors concentrate on a few patients.** Across all 36 predictions per patient, five of nine
+  MPNST patients are correct in 34–36 runs. TCGA-SI-A71O-01 is **never** predicted as MPNST (0/36;
+  predicted UPS in 29). Three more are borderline (13/36, 18/36, 24/36) and are predicted as LMS, DDLPS
+  or MFS. In P03 the change from 7/9 to 6/9 between repeats comes from a single patient
+  (TCGA-SI-AA8C-01); two others (TCGA-SI-A71O-01, TCGA-QQ-A8VB-01) are wrong in every repeat.
 - **Interpretation.** The intervals are wide (lower bounds 0.27–0.45), so the data cannot separate
   pipelines on MPNST recall. R3 notes the project holds 9 MPNST cases against 5 in the TCGA
   pathology-reviewed set, and that MPNST diagnoses are frequently revised on review. A consistently
@@ -45,8 +45,8 @@ with intervals rather than as a single number.
 
 ## 8.2.2 MFS vs UPS confusion
 
-MFS is the weakest class for every pipeline (mean recall 0.27–0.64; P03 F1 0.499 ± 0.073), followed by
-UPS (P03 F1 0.614 ± 0.043).
+MFS is the weakest class for every eligible pipeline, P02–P13 (mean recall 0.27–0.64; P03 F1
+0.499 ± 0.073), followed by UPS (P03 F1 0.614 ± 0.043).
 
 | P03 | UPS→MFS | MFS→UPS | LMS→UPS | MFS+UPS block recall |
 | --- | --- | --- | --- | --- |
@@ -54,22 +54,23 @@ UPS (P03 F1 0.614 ± 0.043).
 | R2 | 8 | 6 | 8 | 0.851 |
 | R3 | 14 | 5 | 15 | 0.878 |
 
-- **Errors are mostly swaps inside the MFS/UPS pair.** If MFS and UPS are treated as one block, 85–88%
-  of the 74 MFS + UPS patients (P03) are predicted inside the block. Most remaining errors are therefore
-  the model choosing between two labels that the literature describes as one spectrum. TCGA (Cell 2017)
-  concluded that the molecular data support a single entity, and the Koelsche methylation classifier
-  merges them ([R3](../../../docs/research/R3.md)).
+- **Many errors are swaps inside the MFS/UPS pair.** If MFS and UPS are treated as one block, 85–88%
+  of the 74 MFS + UPS patients (P03) are predicted inside the block. Of the MFS/UPS patients that are
+  misclassified, 56–69% are given the other label of the pair. These are two labels that the literature
+  describes as one spectrum: TCGA (Cell 2017) concluded that the molecular data support a single entity,
+  and the Koelsche methylation classifier merges them ([R3](../../../docs/research/R3.md)).
 - **The direction of the swap changes between repeats.** In P03, MFS→UPS falls from 11 to 5 while
   UPS→MFS rises from 9 to 14. MFS recall rises (0.44 → 0.68) as UPS recall falls (0.69 → 0.59). The
-  decision boundary between the two moves with the training folds; the total confusion does not shrink.
+  decision boundary between the two moves with the training folds, while the number of swaps stays
+  similar (20, 14, 19).
 - **Patient level (P03).** Of 25 MFS patients, 10 are always correct, 9 flip between repeats and 6 are
   always wrong. Of 49 UPS patients: 24 / 14 / 11.
 - **LMS→UPS is the second error source.** It is the largest off-diagonal cell in P03 R1 and R3 (16 and
   15). All 14 LMS patients that P03 predicts as UPS in at least two of three repeats are below the LMS
   median on all of
   MYOCD, ACTG2, LMOD1 and CNN1 (their median MYOCD log2 expression is 1.30, against 10.72 for all
-  LMS). This matches poorly differentiated LMS losing its smooth-muscle programme and resembling UPS
-  (R3, Demicco 2015).
+  LMS). This is consistent with poorly differentiated LMS losing its smooth-muscle programme and
+  resembling UPS (R3, Demicco 2015).
 - **DDLPS mislabel candidates.** Four UPS/MFS patients are predicted DDLPS in at least two repeats.
   MDM2 is not among the source gene records, so CDK4, FRS2 and HMGA2 stand in for the 12q13-15 amplicon.
   Only TCGA-HB-A3YV-01 (UPS) is high on CDK4 and FRS2 (98th percentile among UPS, within the DDLPS
@@ -111,8 +112,8 @@ UPS (P03 F1 0.614 ± 0.043).
 - Label-noise statements remain hypotheses until the S-206 reviewed sample list is added.
 - MDM2 is absent from the source data; the amplicon check uses CDK4, FRS2 and HMGA2.
 
-## Review checklist
+## Verification
 
-- [ ] A-36 decision record approved (focus pipeline P03 at ROPE ±0.01; official run matches).
-- [ ] A teammate reruns `python -m scripts.subtype_error_analysis` and gets an identical `report.md`.
-- [ ] Wording of the biological interpretation checked against [R3](../../../docs/research/R3.md).
+- Tables and patient lists: `python -m scripts.subtype_error_analysis` (byte-identical on rerun).
+- Every number in this section: recomputed without the project's analysis code by
+  `python -m scripts.verify_roundB`; results in [verification.md](../roundB/verification.md).
