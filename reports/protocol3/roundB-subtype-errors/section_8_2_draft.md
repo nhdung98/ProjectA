@@ -4,9 +4,10 @@
 > Draft for A-55. Every number comes from [report.md](report.md), produced by
 > `python -m scripts.subtype_error_analysis` from the official Round B ZIPs (each output checked against
 > its manifest SHA-256). The analysis is descriptive and **not yet team-reviewed**. The focus pipeline
-> (P03) follows the registered rule at ROPE ±0.01 and must match the reviewed Round B analysis (A-36)
-> before submission. With ROPE ±0.02 the rule picks P11 instead, so P02 (top mean) and META-SELECT
-> (headline estimate) are reported alongside P03.
+> (P03) is the one chosen by the official Round B analysis at ROPE ±0.01; see the
+> [A-36 decision record](../roundB/decision_record.md), which is itself awaiting approval. With ROPE
+> ±0.02 the rule picks P11 instead, so P02 (top mean) and META-SELECT (headline estimate) are reported
+> alongside P03.
 
 ## Setting
 
@@ -112,6 +113,6 @@ UPS (P03 F1 0.614 ± 0.043).
 
 ## Review checklist
 
-- [ ] Focus pipeline matches the reviewed A-36 analysis (P03 at ROPE ±0.01).
+- [ ] A-36 decision record approved (focus pipeline P03 at ROPE ±0.01; official run matches).
 - [ ] A teammate reruns `python -m scripts.subtype_error_analysis` and gets an identical `report.md`.
 - [ ] Wording of the biological interpretation checked against [R3](../../../docs/research/R3.md).
