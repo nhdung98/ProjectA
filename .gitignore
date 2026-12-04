@@ -33,3 +33,6 @@ app/assets/
 # Local toolchain (uv, Python 3.12) and exported model bundles
 .tools/
 experiments/p3.0/final/
+# Local, unreviewed run of the Round B analysis used to build the demo assets (see app/run_analysis.py)
+experiments/p3.0/roundB/submitted/
+experiments/p3.0/roundB/analysis/
