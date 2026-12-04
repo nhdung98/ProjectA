@@ -8,5 +8,8 @@ results/splits/*.json -text
 # Keep executable source hashes consistent across Git checkouts.
 *.py text eol=lf
 configs/*.json text eol=lf
+configs/data.yaml text eol=lf
+requirements.txt text eol=lf
 requirements-experiments.txt text eol=lf
 requirements-protocol3.txt text eol=lf
+src/experiments/README.md text eol=lf
