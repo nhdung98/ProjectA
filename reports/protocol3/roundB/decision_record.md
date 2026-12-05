@@ -1,9 +1,11 @@
 # Protocol 3.0 Round B: statistical decision record (A-36)
 
 > [!NOTE]
-> Status: **verified** (4 Dec 2026). The numbers are outputs of the unchanged frozen analysis code, and
-> every number quoted below is recomputed independently, without the project's analysis code, by
-> `python -m scripts.verify_roundB` ([verification.md](verification.md)). Sign-off is in section 6.
+> Status: **verified (code-recomputed), awaiting independent teammate review** (5 Dec 2026). The numbers
+> are outputs of the unchanged frozen analysis code, and every number quoted below is recomputed without
+> `src.p3` by `python -m scripts.verify_roundB` ([verification.md](verification.md)). Note:
+> `scripts/verify_roundB.py` was written by Trương Nam Hùng, so that check is independent of `src.p3`
+> code only, not independent of the author. Sign-off is in section 6.
 
 ## 1. Evidence and how it was produced
 
@@ -127,7 +129,7 @@ P11, P03, P02, P05, P04, P06, P08, P09, P07, P10, P13, P12.
 
 | Role | Name | Decision | Date |
 | --- | --- | --- | --- |
-| Jira owner (A-36) | Nguyễn Thành Kiên | *Pending sign-off* | |
+| Jira owner (A-36) | Nguyễn Thành Kiên | Signed, 04/12/2026 23:02, Jira A-36 comment 10043 | 04/12/2026 |
 | Analysis execution & drafting | Trương Nam Hùng | Ran frozen `src.p3 analyze` and recorded decisions in sections 2–4 | 04/12/2026 |
-| Automated verification | Independent recomputation (`scripts/verify_roundB.py`) | 189/189 quoted numbers reproduced; see [verification.md](verification.md) | 04/12/2026 |
-| Independent reviewer | *Pending* | *Pending independent review* | |
+| Automated verification | Trương Nam Hùng (`scripts/verify_roundB.py`) | 189/189 quoted numbers reproduced without `src.p3` (independent of `src.p3` code only, not of the author); see [verification.md](verification.md) | 04/12/2026 |
+| Independent reviewer | *Pending (Dung or An)* | *Pending independent review* | |
