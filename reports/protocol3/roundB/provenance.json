@@ -1,0 +1,9 @@
+{
+  "command": "python -m scripts.run_roundB_analysis",
+  "analysis": "python -m src.p3 analyze (unchanged)",
+  "frozen_tag": "p3.0-frozen",
+  "frozen_commit": "02f49276987a63d9f26df0f83f41375d961861c8",
+  "python": "3.12.10",
+  "submissions": 6,
+  "pipelines": 14
+}
