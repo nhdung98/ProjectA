@@ -82,7 +82,22 @@ All numbers below are from the verified Round B analysis (`p3.0-frozen`, 254 TCG
 
 ---
 
-## 4. Confirmation Checklist (before closing COS40005A-64)
+## 4. Supervisor Feedback & Action Alignment (Mr. Ananta Kar — Post-Presentation Review)
+
+Feedback given by Mr. Ananta Kar after the team’s Project A presentation, mapped directly to Sprint 2 actions:
+
+| # | Supervisor Feedback / Suggestion | Sprint 2 Team Action & Current Status |
+| --- | --- | --- |
+| 1 | **Show work to the client and record feedback + acceptance** *(largest part of Sprint Review marks)* | Client review with Dr. Nguyen Phong Son documented in the Meeting Minutes report; formal client feedback and acceptance decision to be recorded in the Sprint 2 Review section. |
+| 2 | **Start the uncertainty prototype and demo early** | Demo application built on `giang/app-demo`; research-only disclaimer, uncertainty framing, and test record (`PB-18`) being finalised ahead of 6 Dec. |
+| 3 | **Share merging and reviewing across the team, not only the leader** | Secondary review role adopted; [decision_record.md](../protocol3/roundB/decision_record.md) updated with an explicit **Independent reviewer** sign-off row alongside Jira owner (Kien) and analyst (Nam Hung). |
+| 4 | **Keep Jira, the Decision Log, and meeting notes updated every week** | Weekly Jira reconciliation and separate formal meeting minutes (Dr. Nguyen Phong Son & Mr. Ananta Kar) prepared; Decision Log to be synced before submission. |
+| 5 | **Check the report carefully before submitting, especially section and table references** | Dedicated pre-submission QA pass scheduled (fixing any broken section/table cross-references before 6 Dec). |
+| 6 | **Contribution summary: describe only work done in the sprint, with clear evidence for each point** | Sprint 2 contribution summary will strictly list Sprint 2 deliverables with commit hashes, branch links, and Jira evidence only. |
+
+---
+
+## 5. Confirmation Checklist (before closing COS40005A-64)
 - [ ] Confirm supervisor meeting date/time and attendees.
 - [ ] Confirm Bui Tien Hung's Sprint 2 updates (process fixes, slide coordination).
 - [ ] Confirm report-section authorship for the Sprint 2 Report (due 6 Dec 2026).
