@@ -144,7 +144,7 @@ Chạm biên grid ở ≥ 3/5 fold trong một repeat (chỉ báo cáo; grid đ�
 | Cặp | Thay đổi | Mean d | Kém hơn | Tương đương | Tốt hơn | Kết luận |
 | --- | --- | --- | --- | --- | --- | --- |
 | P02 → P03 | S4: + class weight | -0,015 | 0,57 | 0,22 | 0,21 | Chưa kết luận, nghiêng P03 kém hơn |
-| P03 → P04 | S3: tune k 150-2000 | +0,008 | 0,24 | 0,29 | 0,47 | Chưa kết luận, nghiêng P04 tốt hơn |
+| P03 → P04 | S3: tune k 100-2000 | +0,008 | 0,24 | 0,29 | 0,47 | Chưa kết luận, nghiêng P04 tốt hơn |
 | P04 → P05 | S3: drop ANOVA, use MAD 5000 | -0,033 | 0,73 | 0,14 | 0,13 | Chưa kết luận, nghiêng P05 kém hơn |
 | P05 → P06 | S5: SVM -> LR L2 | +0,002 | 0,35 | 0,25 | 0,40 | Chưa kết luận, nghiêng P06 tốt hơn |
 | P06 → P07 | S5: L2 -> elastic-net | +0,012 | 0,26 | 0,22 | 0,53 | Chưa kết luận, nghiêng P07 tốt hơn |
@@ -160,7 +160,7 @@ Chạm biên grid ở ≥ 3/5 fold trong một repeat (chỉ báo cáo; grid đ�
 | Cặp | Thay đổi | Mean d | Kém hơn | Tương đương | Tốt hơn | Kết luận |
 | --- | --- | --- | --- | --- | --- | --- |
 | P02 → P03 | S4: + class weight | -0,015 | 0,44 | 0,42 | 0,14 | Chưa kết luận, nghiêng P03 kém hơn |
-| P03 → P04 | S3: tune k 150-2000 | +0,008 | 0,14 | 0,54 | 0,32 | Chưa kết luận, nghiêng tương đương |
+| P03 → P04 | S3: tune k 100-2000 | +0,008 | 0,14 | 0,54 | 0,32 | Chưa kết luận, nghiêng tương đương |
 | P04 → P05 | S3: drop ANOVA, use MAD 5000 | -0,033 | 0,64 | 0,28 | 0,09 | Chưa kết luận, nghiêng P05 kém hơn |
 | P05 → P06 | S5: SVM -> LR L2 | +0,002 | 0,24 | 0,48 | 0,28 | Chưa kết luận, nghiêng tương đương |
 | P06 → P07 | S5: L2 -> elastic-net | +0,012 | 0,17 | 0,42 | 0,41 | Chưa kết luận, nghiêng tương đương |
