@@ -1,72 +1,75 @@
-# Biên bản buổi demo ngày 04/12/2026
-
-> [!IMPORTANT]
-> **Trạng thái:** Bản khung đã điền sẵn thông tin kỹ thuật xác nhận từ repo; các phần đánh dấu `[Điền ...]` cần An hoặc người tham dự buổi demo bổ sung từ ghi chú thực tế trước khi chốt biên bản.
+# Biên bản buổi Capstone Showcase & Web Demo ngày 04/12/2026 (A-64)
 
 ## 1. Thông tin chung
 
 | Mục | Nội dung |
 | --- | --- |
-| **Dự án** | COS40005 – Computing Technology Project A (Phân loại 6 subtype sarcoma từ TCGA-SARC) |
-| **Nội dung buổi họp** | Demo sản phẩm Sprint 2 (ứng dụng demo & kết quả Round B) cùng An |
-| **Ngày / Giờ** | 04/12/2026, `[Điền giờ bắt đầu – giờ kết thúc]` |
-| **Hình thức / Địa điểm** | `[Điền: Online (Zalo/Teams/Meet) hoặc trực tiếp]` |
-| **Người tham dự** | Phạm Trương Quế An, `[Điền các thành viên khác tham dự, ví dụ: Trương Nam Hùng, Trần Minh Giang, Nguyễn Hoàng Dũng, ...]` |
-| **Người ghi biên bản** | Trương Nam Hùng (phối hợp xác nhận cùng Phạm Trương Quế An) |
+| **Dự án** | COS40005 – Computing Technology Project A (Sarcoma Classifier — Phân loại 6 subtype sarcoma từ TCGA-SARC) |
+| **Sự kiện** | COS40005 Capstone Showcase & trình diễn ứng dụng **Sarcoma Subtype Atlas** |
+| **Ngày / Giờ** | Thứ Sáu, 04/12/2026 *(video demo ghi lúc 15:34; giờ showcase trực tiếp: `[Điền giờ nếu cần]`)* |
+| **Hình thức / Địa điểm** | Trình bày trực tiếp tại lớp (màn hình TV & poster) kết hợp video demo web trực tuyến (`https://cos40005.realestzan.com`) |
+| **Người tham dự** | Nhóm Team 01 (5 lượt trình bày trực tiếp + Trần Minh Giang trình bày phần Web Demo qua ghi hình), `[Điền giảng viên/khách dự nếu cần]` |
+| **Người ghi biên bản** | Trương Nam Hùng (tổng hợp từ bản ghi hình showcase và web demo ngày 04/12/2026) |
+| **Bằng chứng ghi hình** | - Video trình bày Capstone Showcase (11:55): https://youtu.be/ecdbDm85bsg<br>- Video trình diễn Web Demo *Sarcoma Subtype Atlas* (04:41): https://www.youtube.com/watch?v=WNmXEaBUtPY |
 
 ---
 
-## 2. Nội dung đã demo
+## 2. Nội dung đã trình bày tại buổi Showcase (Video 11:55)
 
-*(Tham chiếu kịch bản demo trên branch `giang/app-demo`, file `app/DEMO.md` — chỉnh sửa đúng theo những phần thực tế đã trình bày trong buổi 04/12):*
+1. **Bài toán & thách thức dữ liệu (Lượt 1):**
+   - Phân loại 6 subtype sarcoma mô mềm (`LMS` 104, `DDLPS` 57, `UPS` 49, `MFS` 25, `SS` 10, `MPNST` 9) từ dữ liệu biểu hiện gene TCGA-SARC.
+   - Nêu rõ 2 thách thức chính: số chiều rất lớn (`20.531` gene trên `254` bệnh nhân → nguy cơ overfitting cao) và mất cân bằng lớp mạnh (`104` vs `9`).
 
-1. **Tổng quan bài toán & quy trình đánh giá (Protocol 3.0 Round B):**
-   - Cohort 254 bệnh nhân TCGA-SARC, 20.531 đặc trưng gene, 6 subtype mất cân bằng (LMS 104 → MPNST 9).
-   - Nested CV 5×3 outer, 4 inner folds, 14 biến thể từ bản đóng băng `p3.0-frozen` (`02f4927`).
-   - Kết quả chính: **META-SELECT macro-F1 = 0,751 ± 0,007**; 1/11 cặp so sánh có kết luận (`P06 → P11` PAM kém hơn); pipeline chọn theo quy tắc ROPE ±0,01 là **P03**.
-2. **Trình diễn ứng dụng Demo (`giang/app-demo`):**
-   - Chế độ trình chiếu tương tác (`/tour`, 13 bước: từ biểu hiện gene, chọn 150 gene, bản đồ 254 bệnh nhân, lỗi MFS/UPS đến so sánh 14 cấu hình).
-   - Trang **Predict** (`Open Predict` → `Load example`) với mô hình `P03` đã export và cảnh báo chỉ dùng cho nghiên cứu (không hiển thị xác suất chưa hiệu chỉnh).
-3. **Nội dung bổ sung đã trình bày (nếu có):**
-   - `[Điền thêm các màn hình, biểu đồ, hoặc nội dung khác đã demo trong buổi 04/12]`
+2. **Pipeline triển khai & quy trình đánh giá Nested CV (Lượt 2):**
+   - Giới thiệu pipeline triển khai cho bản demo (**P03**): biến đổi log → loại gene hằng số → chuẩn hoá (`StandardScaler`) → chọn 150 gene bằng ANOVA → Linear SVM có `class_weight="balanced"`.
+   - Đánh giá tổng cộng 13 pipeline (14 biến thể) theo **nested cross-validation lặp 3 lần** (5 outer fold × 3 repeat, 4 inner fold cho tuning/scaling/chọn gene), chấm bằng **macro-F1** để các lớp hiếm có trọng số ngang lớp lớn.
 
----
+3. **Kết quả thực nghiệm, quy tắc chọn mô hình & lỗi theo subtype (Lượt 2):**
+   - Hai baseline Dummy đạt `0,10` và `0,18`; cả 12 pipeline học máy đều vượt xa baseline.
+   - Pipeline đứng đầu (`P02`) đạt `0,7717`, `P09` sát phía sau, top 5 chênh dưới ~`0,02`. Theo quy tắc đã chốt trước, nhóm chọn pipeline đơn giản nhất trong nhóm không phân biệt được là **P03**.
+   - Báo cáo con số trung thực không chệch của quy trình chọn (**META-SELECT = 0,7511**), không lấy `0,7717` làm điểm đại diện. Trong 11 cặp so sánh đăng ký trước, chỉ 1 cặp có kết luận rõ (`P11` kém hơn `P06`).
+   - Phân tích lỗi theo subtype của `P03`: **SS** đạt `10/10` ở mọi lần lặp; **MFS** yếu nhất ở tất cả 12 pipeline (`0,59` recall), thường nhầm với **UPS**; **MPNST** chỉ có `9` ca nên 1 ca sai làm đổi recall ~`11` điểm phần trăm.
 
-## 3. Câu hỏi, góp ý và các vấn đề được nêu
+4. **Tiến độ kế hoạch vs thực tế Sprint 1 & Sprint 2 (Lượt 3):**
+   - Kế hoạch ban đầu: Round A ở Sprint 1, Round B ở Sprint 2. Thực tế nhóm hoàn thành cả Round A và Round B trong Sprint 1, sau đó rà soát, gom gói kết quả, phân tích và chuẩn bị nền tảng cho Project B.
 
-*(Các vấn đề kỹ thuật đang mở từ cập nhật 04/12 đã được liệt kê sẵn để đối chiếu — cập nhật đúng phát biểu thực tế của An và nhóm):*
+5. **Đạo đức nghiên cứu & làm việc nhóm (Lượt 4):**
+   - Dữ liệu mở đã khử định danh từ cBioPortal (không chứa thông tin cá nhân/tài chính).
+   - Báo cáo trung thực, tiếp nhận góp ý định kỳ từ client và supervisor; dùng macro-F1 để không bỏ quên lớp hiếm; khẳng định hệ thống chỉ phục vụ mục đích nghiên cứu, chưa được thẩm định lâm sàng.
+   - Nêu cách phối hợp nhóm: nghiên cứu khởi đầu bởi nhóm trưởng, thiết kế protocol bởi An, tổ chức các buổi học chung, chia việc theo thế mạnh (thống kê vs thiết kế/chạy pipeline), và luân phiên thuyết trình với client.
 
-| STT | Chủ đề | Ý kiến / Câu hỏi được nêu | Ghi chú / Phản hồi tại buổi họp |
-| --- | --- | --- | --- |
-| 1 | **Dữ liệu demo & quyền riêng tư** | Hiện tại bản demo có chứa dữ liệu ở mức bệnh nhân (patient-level data) — cần xem xét chỉnh sửa trước khi công khai/demo rộng rãi. | `[Điền kết luận / hướng xử lý đã thống nhất]` |
-| 2 | **Bundle mô hình P03 trên app** | `P03` đã được export kèm checksum model và model card trong manifest, nhưng chưa rõ người export và thời điểm; cần Giang xác nhận bundle đang chạy trên app. | `[Điền phản hồi của Giang / nhóm]` |
-| 3 | **Trình bày kết quả & lưu ý khoa học** | Cách trình bày META-SELECT (`0,751`), tính nhạy theo ROPE (`P03` vs `P11`), và lỗi MFS↔UPS / MPNST sao cho trung thực, không khẳng định vượt trội khi chưa kết luận. | `[Điền góp ý cụ thể từ An]` |
-| 4 | **Giao diện / trải nghiệm demo** | `[Điền góp ý về tốc độ, hiển thị, chữ trên màn chiếu, trang Predict, disclaimer banner, ...]` | `[Điền hướng chỉnh sửa]` |
-| 5 | **Khác** | `[Điền thêm câu hỏi / góp ý khác nếu có]` | `[Điền phản hồi]` |
-
----
-
-## 4. Các quyết định đã thống nhất
-
-1. `[Điền quyết định 1 — ví dụ: Chốt giữ/sửa dữ liệu patient-level trên bản demo trước khi nộp]`
-2. `[Điền quyết định 2 — ví dụ: Xác nhận bundle P03 đang dùng trên app hoặc export lại]`
-3. `[Điền quyết định 3 — ví dụ: Thống nhất khung nội dung báo cáo Sprint 2 và buổi gặp supervisor]`
+6. **Bài học rút ra & định hướng Project B (Lượt 5):**
+   - 4 bài học chính: (1) tái tạo một baseline từ bài báo công bố trước để làm mốc so sánh; (2) tham vấn chuyên gia sinh học/y khoa sớm hơn (đặc biệt về ranh giới MFS vs UPS); (3) kiểm chứng trên cohort độc lập bên ngoài; (4) tập trung diễn giải ý nghĩa sinh học/lâm sàng của mô hình thay vì chỉ nhìn độ chính xác.
+   - Kế hoạch Project B: bổ sung baseline công bố, rà soát phân tách MFS vs UPS, và lập kế hoạch external validation.
 
 ---
 
-## 5. Đầu việc tiếp theo (Action Items)
+## 3. Nội dung trình diễn Web Demo *Sarcoma Subtype Atlas* (Video 04:41 — Trần Minh Giang)
 
-| STT | Đầu việc | Người phụ trách | Hạn hoàn thành | Trạng thái |
+- **Triển khai thực tế trên cloud (không chạy local):** Ứng dụng chạy công khai qua HTTPS tại **`https://cos40005.realestzan.com`** (Cloudflare Workers/DNS + server Hetzner chạy backend suy luận Python, tự khởi động lại, không phụ thuộc máy cá nhân).
+- **Cảnh báo & ghi nguồn rõ ràng:** Banner đầu trang ghi *"Research demonstration only. Not validated for clinical use. Trained on 254 TCGA-SARC patients"*; chân trang ghi nguồn *"Project A, Swinburne COS40005. Data: TCGA-SARC via cBioPortal"*.
+- **Tính năng đã demo:**
+  - `Overview`: bản đồ 3D PCA/t-SNE của 254 bệnh nhân theo 6 subtype, làm nổi bật vùng chồng lấn `MFS vs UPS`, hiển thị `META-SELECT macro-F1 = 0,7511 ± 0,0071` kèm giải thích vì sao không lấy `0,7717`.
+  - `Predict`: tải file CSV / bấm `Load example` để chứng minh suy luận thật trên server (nhận diện mẫu thuộc tập train bằng fingerprint giá trị biểu hiện chứ không theo tên file; sửa giá trị gene làm đổi kết quả dự đoán theo thời gian thực, kiểm chứng qua Network inspector).
+  - `Presentation`, `Results`, `Model card`, `Patient explorer`: dữ liệu gắn trực tiếp với ZIP kết quả Round B đã xác thực SHA-256 và tài liệu tự triển khai dưới 5 phút cho các thành viên.
+
+---
+
+## 4. Góp ý, câu hỏi & đầu việc sau buổi Showcase
+
+- **Câu hỏi / góp ý trực tiếp tại buổi showcase:** Không có phiên hỏi đáp (Q&A) sau phần trình bày.
+- **Đầu việc tiếp nối trước hạn nộp Sprint 2 (06/12/2026):**
+
+| STT | Đầu việc | Người phụ trách | Hạn | Trạng thái |
 | --- | --- | --- | --- | --- |
-| 1 | Xác nhận bundle `P03` đang chạy trên app demo và quyết định có cần export lại không | Trần Minh Giang | `[Điền hạn]` | Đang chờ xác nhận |
-| 2 | Rà soát và xử lý dữ liệu mức bệnh nhân (patient-level data) trên bản demo trước khi công khai | `[Điền người phụ trách: Giang / An / Dũng]` | 05/12/2026 | Đang xem lại |
-| 3 | Hoàn thiện và đẩy lên GitHub kết quả A-36 (`decision_record.md`) và A-55 (`section_8_2.md`), cập nhật Jira | Trương Nam Hùng | 04/12/2026 | Đã xong cục bộ (`91dcb08`), chờ push & cập nhật Jira |
-| 4 | Hoàn thiện slide tiến độ, báo cáo Sprint 2 và video demo | Toàn nhóm (điều phối slide/9.5a: Nam Hùng, Tiến Hưng) | 06/12/2026 | Đang thực hiện |
-| 5 | `[Điền thêm đầu việc phát sinh từ buổi demo 04/12]` | `[Điền người phụ trách]` | `[Điền hạn]` | `[Điền trạng thái]` |
+| 1 | Rà soát việc hiển thị dữ liệu mức bệnh nhân (patient-level data) trên bản demo công khai & xác nhận bundle `P03` | Trần Minh Giang, An, Dũng | 05/12/2026 | Đang rà soát |
+| 2 | Hoàn tất kiểm tra độc lập A-36 (`decision_record.md` ký duyệt Kiên + reviewer) & merge nhánh `namhung/p3-roundAB-reports` | Trương Nam Hùng, Nguyễn Thành Kiên, Reviewer | 05/12/2026 | Đã cập nhật mục 6, chờ ký & merge |
+| 3 | Cập nhật poster Canva theo bảng rà soát (P03, class weights, 12 ML + 2 baselines, 10/11 inconclusive, sửa lỗi chính tả) | Trương Nam Hùng | 05/12/2026 | Đã lưu trên Canva |
+| 4 | Hoàn thiện báo cáo Sprint 2 (kiểm tra chéo mục/bảng, đóng góp chỉ tính trong Sprint 2) & nộp đúng hạn | Toàn nhóm | 06/12/2026 | Đang thực hiện |
 
 ---
 
-## 6. Xác nhận biên bản
+## 5. Xác nhận biên bản
 
-- **Người soạn:** Trương Nam Hùng — Ngày: 04/12/2026
-- **Người xác nhận (đồng thực hiện buổi demo):** Phạm Trương Quế An — Trạng thái: `[Chờ xác nhận]`
+- **Người tổng hợp:** Trương Nam Hùng — Ngày: 05/12/2026
+- **Nguồn đối chiếu:** Video Showcase (`ecdbDm85bsg`) và Video Web Demo (`WNmXEaBUtPY`) tải lên ngày 05/12/2026 (ghi hình ngày 04/12/2026).
