@@ -6,10 +6,11 @@ results/splits/*.csv -text
 results/splits/*.json -text
 
 # Keep executable source hashes consistent across Git checkouts.
+# The three CRLF files below were hashed in CRLF form in the six archived Round B results.
 *.py text eol=lf
 configs/*.json text eol=lf
-configs/data.yaml text eol=lf
-requirements.txt text eol=lf
+configs/data.yaml text eol=crlf
+requirements.txt text eol=crlf
 requirements-experiments.txt text eol=lf
 requirements-protocol3.txt text eol=lf
-src/experiments/README.md text eol=lf
+src/experiments/README.md text eol=crlf
