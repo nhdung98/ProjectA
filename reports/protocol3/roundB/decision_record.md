@@ -131,5 +131,6 @@ P11, P03, P02, P05, P04, P06, P08, P09, P07, P10, P13, P12.
 | --- | --- | --- | --- |
 | Jira owner (A-36) | Nguyễn Thành Kiên | Signed, 04/12/2026 23:02, Jira A-36 comment 10043 | 04/12/2026 |
 | Analysis execution & drafting | Trương Nam Hùng | Ran frozen `src.p3 analyze` and recorded decisions in sections 2–4 | 04/12/2026 |
+| Handover (A-36) | Trương Nam Hùng → Nguyễn Thành Kiên | Handed over by Hùng, received by Kiên; rerun verified on 05/12/2026 (Jira A-36 comment 10047) | 05/12/2026 |
 | Automated verification | Trương Nam Hùng (`scripts/verify_roundB.py`) | 189/189 quoted numbers reproduced without `src.p3` (independent of `src.p3` code only, not of the author); see [verification.md](verification.md) | 04/12/2026 |
 | Independent reviewer | *Pending (Dung or An)* | *Pending independent review* | |

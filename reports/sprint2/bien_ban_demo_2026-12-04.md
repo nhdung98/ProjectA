@@ -6,9 +6,9 @@
 | --- | --- |
 | **Dự án** | COS40005 – Computing Technology Project A (Sarcoma Classifier — Phân loại 6 subtype sarcoma từ TCGA-SARC) |
 | **Sự kiện** | COS40005 Capstone Showcase & trình diễn ứng dụng **Sarcoma Subtype Atlas** |
-| **Ngày / Giờ** | Thứ Sáu, 04/12/2026 *(video demo ghi lúc 15:34; giờ showcase trực tiếp: `[Điền giờ nếu cần]`)* |
+| **Ngày / Giờ** | Thứ Sáu, 04/12/2026 — 14:00 *(video web demo ghi lúc 15:34)* |
 | **Hình thức / Địa điểm** | Trình bày trực tiếp tại lớp (màn hình TV & poster) kết hợp video demo web trực tuyến (`https://cos40005.realestzan.com`) |
-| **Người tham dự** | Nhóm Team 01 (5 lượt trình bày trực tiếp + Trần Minh Giang trình bày phần Web Demo qua ghi hình), `[Điền giảng viên/khách dự nếu cần]` |
+| **Người tham dự** | Giảng viên: **Mr. Ananta Kar**; Đủ 7/7 thành viên Team 01: **5 trực tiếp** (Nguyễn Hoàng Dũng, Lê Đức Hoàng Vỹ, Nguyễn Thành Kiên, Bùi Tiến Hưng, Trương Nam Hùng) + **1 online** (Phạm Trương Quế An) + **Trần Minh Giang** trình bày phần Web Demo qua ghi hình |
 | **Người ghi biên bản** | Trương Nam Hùng (tổng hợp từ bản ghi hình showcase và web demo ngày 04/12/2026) |
 | **Bằng chứng ghi hình** | - Video trình bày Capstone Showcase (11:55): https://youtu.be/ecdbDm85bsg<br>- Video trình diễn Web Demo *Sarcoma Subtype Atlas* (04:41): https://www.youtube.com/watch?v=WNmXEaBUtPY |
 

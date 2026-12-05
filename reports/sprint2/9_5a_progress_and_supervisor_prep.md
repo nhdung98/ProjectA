@@ -82,9 +82,9 @@ All numbers below are from the verified Round B analysis (`p3.0-frozen`, 254 TCG
 
 ---
 
-## 4. Supervisor Feedback & Action Alignment (Mr. Ananta Kar — Post-Presentation Review)
+## 4. Supervisor Feedback & Action Alignment (Mr. Ananta Kar — Sprint 1 Report Feedback)
 
-Feedback given by Mr. Ananta Kar after the team’s Project A presentation, mapped directly to Sprint 2 actions:
+Feedback given by Mr. Ananta Kar on the **Sprint 1 Report** (separate from the 4 Dec Capstone Showcase, which had no Q&A session), mapped directly to Sprint 2 actions:
 
 | # | Supervisor Feedback / Suggestion | Sprint 2 Team Action & Current Status |
 | --- | --- | --- |
