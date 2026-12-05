@@ -197,7 +197,7 @@ export function Predict() {
       <div className="callout" role="note">
         {model.status === "ready" && (
           <>
-            <strong>Predictions come from the exported model, pipeline {model.data.card.pipeline}.</strong> The team's final pipeline choice is still pending.
+            <strong>Predictions come from the exported model, pipeline {model.data.card.pipeline}.</strong> This is the pipeline the team chose for the final app.
           </>
         )}
         {model.status === "loading" && "Connecting to the prediction service…"}

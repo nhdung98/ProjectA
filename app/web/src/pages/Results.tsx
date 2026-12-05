@@ -454,7 +454,7 @@ function Report({ data }: { data: Data }) {
       <div className="prose">
         <p>
           The registered rule picks the simplest pipeline that the data cannot show to be worse than the top scorer, {rule.top}. At ±{rule.rope} that is <strong>{rule.chosen}</strong>
-          {rule.chosen === data.loadedPipeline ? ", the loaded model" : ""}. At ±{loose.rope} it is {loose.chosen}. The team's written decision is still pending.
+          {rule.chosen === data.loadedPipeline ? ", the loaded model" : ""}. At ±{loose.rope} it is {loose.chosen}. The team's decision: the app ships {data.loadedPipeline}.
         </p>
       </div>
 
