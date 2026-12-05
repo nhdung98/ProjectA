@@ -35,3 +35,4 @@ results/splits/*
 /reports/validation/
 /docs/svm_validation.md
 .DS_Store
+*app/web/node_modules
