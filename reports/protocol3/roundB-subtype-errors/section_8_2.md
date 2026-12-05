@@ -66,8 +66,9 @@ MFS is the weakest class for every eligible pipeline, P02–P13 (mean recall 0.2
 - **Patient level (P03).** Of 25 MFS patients, 10 are always correct, 9 flip between repeats and 6 are
   always wrong. Of 49 UPS patients: 24 / 14 / 11.
 - **LMS→UPS is the second error source.** It is the largest off-diagonal cell in P03 R1 and R3 (16 and
-  15). All 14 LMS patients that P03 predicts as UPS in at least two of three repeats are below the LMS
-  median on all of
+  15; 39 repeat-level predictions in total across R1–R3). Across the 104 LMS patients, 21 unique
+  patients are predicted as UPS in at least 1 of 3 repeats (7 in 1/3, 10 in 2/3, 4 in 3/3). Defining
+  persistent errors as ≥2 of 3 repeats gives 14 patients; all 14 are below the LMS median on all of
   MYOCD, ACTG2, LMOD1 and CNN1 (their median MYOCD log2 expression is 1.30, against 10.72 for all
   LMS). This is consistent with poorly differentiated LMS losing its smooth-muscle programme and
   resembling UPS (R3, Demicco 2015).

@@ -127,7 +127,7 @@ P11, P03, P02, P05, P04, P06, P08, P09, P07, P10, P13, P12.
 
 | Role | Name | Decision | Date |
 | --- | --- | --- | --- |
-| Analyst and Jira owner | Trương Nam Hùng | Decisions in sections 2–4 recorded as above | 04/12/2026 |
-| Verification | Independent recomputation (`scripts/verify_roundB.py`) | All quoted numbers reproduced; see [verification.md](verification.md) | 04/12/2026 |
-
-No separate reviewer or leader approval was requested for this record.
+| Jira owner (A-36) | Nguyễn Thành Kiên | *Pending sign-off* | |
+| Analysis execution & drafting | Trương Nam Hùng | Ran frozen `src.p3 analyze` and recorded decisions in sections 2–4 | 04/12/2026 |
+| Automated verification | Independent recomputation (`scripts/verify_roundB.py`) | 189/189 quoted numbers reproduced; see [verification.md](verification.md) | 04/12/2026 |
+| Independent reviewer | *Pending* | *Pending independent review* | |
