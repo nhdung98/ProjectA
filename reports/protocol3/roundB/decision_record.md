@@ -1,7 +1,7 @@
 # Protocol 3.0 Round B: statistical decision record (A-36)
 
 > [!NOTE]
-> Status: **verified (code-recomputed), awaiting independent teammate review** (5 Dec 2026). The numbers
+> Status: **verified (code-recomputed), Round B conclusions approved by Dung after an evidence review** (5 Dec 2026). The numbers
 > are outputs of the unchanged frozen analysis code, and every number quoted below is recomputed without
 > `src.p3` by `python -m scripts.verify_roundB` ([verification.md](verification.md)). Note:
 > `scripts/verify_roundB.py` was written by Trương Nam Hùng, so that check is independent of `src.p3`
@@ -133,4 +133,6 @@ P11, P03, P02, P05, P04, P06, P08, P09, P07, P10, P13, P12.
 | Analysis execution & drafting | Trương Nam Hùng | Ran frozen `src.p3 analyze` and recorded decisions in sections 2–4 | 04/12/2026 |
 | Handover (A-36) | Trương Nam Hùng → Nguyễn Thành Kiên | Handed over by Hùng, received by Kiên; rerun verified on 05/12/2026 (Jira A-36 comment 10047) | 05/12/2026 |
 | Automated verification | Trương Nam Hùng (`scripts/verify_roundB.py`) | 189/189 quoted numbers reproduced without `src.p3` (independent of `src.p3` code only, not of the author); see [verification.md](verification.md) | 04/12/2026 |
-| Independent reviewer | *Pending (Dung or An)* | *Pending independent review* | |
+| Independent reviewer | Nguyen Hoang Dung | Approved the Round B conclusions based on a cross-check of the published outputs and frozen configuration. See the documentation note below. | 05/12/2026 |
+
+**Review note.** The [approved Round A grid extension](https://github.com/nhdung98/ProjectA/commit/4b10b0a99faf9b623427a55491f216383e4eeb75) added `k=100` to P04. The frozen Round B grid was `{100, 150, 500, 1000, 2000}`, and P04 selected `k=100` in 6 of 15 outer folds. The `150–2000` label in `ablations.csv` and the generated report predates the extension. The finding concerns the label and requires no rerun.
