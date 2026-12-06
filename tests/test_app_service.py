@@ -103,13 +103,13 @@ class AppServiceTest(unittest.TestCase):
         commas = self.check([line.replace("\t", ",") for line in self.example], "x.csv")
         np.testing.assert_array_equal(tabbed.matrix, commas.matrix)
 
-    def test_reliability_matches_the_predictions_file(self):
-        table = pd.read_csv(ROOT / self.bundle.manifest["roles"]["predictions"])
+    def test_reliability_matches_the_pooled_confusion(self):
+        """D-13: no patient-level predictions ship with the app, so reliability is checked against
+        the pooled confusion matrix of the same pipeline — both aggregate the same held-out runs."""
+        per_class = self.bundle.results["confusion"][self.bundle.card["pipeline"]]["all"]["perClass"]
         for label, row in self.bundle.reliability.items():
-            truly = table[table.true_subtype == label]
-            self.assertAlmostEqual(row["recall"], (truly.predicted_subtype == label).mean())
-            said = table[table.predicted_subtype == label]
-            self.assertAlmostEqual(row["precision"], (said.true_subtype == label).mean())
+            self.assertAlmostEqual(row["recall"], per_class[label]["recall"])
+            self.assertAlmostEqual(row["precision"], per_class[label]["precision"])
 
     def test_ac06_scores_match_the_sprint_1_report(self):
         report = dict(P02=.7717, P09=.7705, P04=.7644, P10=.7565, P03=.7527, P05=.7390, P07=.7353, P06=.7298, P13=.7294,
@@ -119,16 +119,19 @@ class AppServiceTest(unittest.TestCase):
         self.assertEqual(round(self.bundle.results["metaSelect"]["mean"], 4), 0.7511)
         self.assertEqual(round(self.bundle.card["reported_performance"]["meta_select_macro_f1"], 4), 0.7511)
 
-    def test_confusion_matrices_agree_with_patient_predictions(self):
-        results, patients = self.bundle.results, self.bundle.patients
-        truth = dict(zip(self.data["Sample ID"], self.data["subtype"]))
-        for name, table in results["confusion"].items():
+    def test_confusion_matrices_are_internally_consistent(self):
+        labels = self.bundle.results["labels"]
+        for name, table in self.bundle.results["confusion"].items():
+            pooled = np.zeros((len(labels), len(labels)), dtype=int)
             for repeat in range(3):
                 matrix = np.array(table[str(repeat + 1)]["matrix"])
                 self.assertEqual(matrix.sum(), 254)
-                correct = sum(patients[name][sample][repeat] == label for sample, label in truth.items())
-                self.assertEqual(np.trace(matrix), correct)
-            self.assertEqual(np.array(table["all"]["matrix"]).sum(), 762)
+                pooled += matrix
+                for i, label in enumerate(labels):
+                    per_class = table[str(repeat + 1)]["perClass"][label]
+                    self.assertAlmostEqual(per_class["recall"], matrix[i][i] / per_class["support"])
+            self.assertTrue((np.array(table["all"]["matrix"]) == pooled).all())
+            self.assertEqual(pooled.sum(), 762)
 
     def test_ac09_every_training_sample_is_recognised_even_when_renamed(self):
         values = self.data[self.features].to_numpy(dtype=float)

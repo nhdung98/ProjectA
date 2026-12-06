@@ -114,9 +114,6 @@ export interface Results {
   genesRead: { rows: number[]; examples: string[] } | null;
 }
 
-/** {pipeline: {sample ID: predicted subtype in repeats 1, 2 and 3}} */
-export type Predictions = Record<string, Record<string, Subtype[]>>;
-
 export type ApiState<T> = { status: "loading" } | { status: "ready"; data: T } | { status: "down" };
 
 // One request per path for the whole visit; the files behind them do not change while the server runs.
@@ -144,4 +141,3 @@ function useApi<T>(path: string): ApiState<T> {
 
 export const useModelInfo = () => useApi<ModelInfo>("/api/model");
 export const useResults = () => useApi<Results>("/api/results");
-export const usePredictions = () => useApi<Predictions>("/api/predictions");

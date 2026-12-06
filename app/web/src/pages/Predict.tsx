@@ -312,8 +312,7 @@ export function Predict() {
 
                 {selectedSample.inTrainingCohort ? (
                   <p className="badge warn">
-                    In training cohort (matched by {selectedSample.matchedBy.join(" and ")}). This prediction is not evidence of accuracy.{" "}
-                    <Link to={`/patients?p=${encodeURIComponent(selectedSample.trainingSample ?? "")}`}>Open this patient</Link>
+                    In training cohort (matched by {selectedSample.matchedBy.join(" and ")}). This prediction is not evidence of accuracy.
                   </p>
                 ) : (
                   <p className="badge">Not in training cohort (by sample ID and expression values).</p>

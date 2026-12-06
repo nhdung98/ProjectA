@@ -133,11 +133,6 @@ export function Overview() {
                     {shown.subtype}, {SUBTYPE_NAMES[shown.subtype]}
                   </div>
                   {CAUTION[shown.subtype] && <p className="hint">{CAUTION[shown.subtype]}</p>}
-                  {selectedId === shown.id && (
-                    <p className="hint">
-                      <Link to={`/patients?p=${encodeURIComponent(shown.id)}`}>Open in Patient explorer</Link>
-                    </p>
-                  )}
                 </>
               ) : (
                 "Hover a point to see the patient. Click to select."

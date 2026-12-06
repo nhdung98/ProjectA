@@ -3,7 +3,6 @@ import { lazy, Suspense, useEffect } from "react";
 import { Overview } from "./pages/Overview";
 import { HowItWorks } from "./pages/HowItWorks";
 import { Predict } from "./pages/Predict";
-import { PatientExplorer } from "./pages/PatientExplorer";
 import { Results } from "./pages/Results";
 import { ModelCard } from "./pages/ModelCard";
 
@@ -14,7 +13,6 @@ const PAGES = [
   { to: "/tour", label: "Presentation" },
   { to: "/how-it-works", label: "How it works" },
   { to: "/predict", label: "Predict" },
-  { to: "/patients", label: "Patient explorer" },
   { to: "/results", label: "Results" },
   { to: "/model-card", label: "Model card" },
 ];
@@ -66,7 +64,6 @@ export function App() {
             <Route path="/" element={<Overview />} />
             <Route path="/how-it-works" element={<HowItWorks />} />
             <Route path="/predict" element={<Predict />} />
-            <Route path="/patients" element={<PatientExplorer />} />
             <Route path="/results" element={<Results />} />
             <Route path="/model-card" element={<ModelCard />} />
             <Route path="*" element={<Overview />} />

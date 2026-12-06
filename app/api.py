@@ -43,12 +43,6 @@ def results(request: Request):
     return request.app.state.bundle.results
 
 
-@app.get("/api/predictions")
-def predictions(request: Request):
-    """Each pipeline's held-out predictions per patient, one per repeat."""
-    return request.app.state.bundle.patients
-
-
 @app.get("/api/example")
 def example(request: Request):
     return Response(request.app.state.bundle.example, media_type="text/tab-separated-values",

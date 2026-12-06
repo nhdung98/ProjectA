@@ -411,23 +411,41 @@ export function orbs(points: CohortPoint[]): Field {
   return f;
 }
 
-/** Wrong patients send a stream of particles from their own orb to the orb the model guessed. */
-export function mistakes(points: CohortPoint[], guesses: Record<string, Subtype[]>, repeat: number): Field {
+/** Aggregate confusion only (decision D-13): patients sit uniformly in their true subtype's orb, so no
+    per-patient outcome is ever shown. Streams run from the true subtype's orb to the mistaken one in
+    numbers proportional to the pooled confusion counts — they are not tied to any patient. */
+export function confusion(points: CohortPoint[], matrix: number[][], labels: Subtype[]): Field {
   const f = empty();
   const seats = orbSeats(points);
+  const pairs: { tru: Subtype; pred: Subtype; count: number }[] = [];
+  labels.forEach((tru, a) =>
+    labels.forEach((pred, b) => {
+      if (a !== b && matrix[a][b] > 0) pairs.push({ tru, pred, count: matrix[a][b] });
+    }),
+  );
+  const total = pairs.reduce((sum, pair) => sum + pair.count, 0);
+  const streamStart = points.length;
+  const streamCount = N - streamStart;
+  const pick = (i: number) => {
+    // Evenly spaced draws over the pooled counts, so stream density matches the aggregate proportions.
+    let x = (((i - streamStart + 0.5) / streamCount) * total + total) % total;
+    for (const pair of pairs) {
+      x -= pair.count;
+      if (x < 0) return pair;
+    }
+    return pairs[pairs.length - 1];
+  };
   for (let i = 0; i < N; i++) {
     const k = i % points.length;
-    const core = i < points.length;
+    const core = i < streamStart;
     const p = points[k];
-    const guess = guesses[p.id][repeat];
-    const wrong = guess !== p.subtype;
-    const own = rgb(SUBTYPE_COLORS[p.subtype]);
-    if (!wrong) {
-      put(f, i, core ? seats[k] : add(seats[k], ball(i, 0.075)), own, core ? 7 : 2.4, core ? 0.4 : 0.11);
-    } else if (core) {
-      put(f, i, seats[k], own, 15, 1);
+    if (core) {
+      put(f, i, seats[k], rgb(SUBTYPE_COLORS[p.subtype]), 9, 0.5);
+    } else if (total > 0 && pairs.length > 0) {
+      const pair = pick(i);
+      put(f, i, add(ORB_CENTRES[pair.tru], ball(i, 0.1)), rgb(SUBTYPE_COLORS[pair.pred]), 4, 0.95, MOTION.stream, add(ORB_CENTRES[pair.pred], ball(i, 0.16)));
     } else {
-      put(f, i, add(seats[k], ball(i, 0.035)), rgb(SUBTYPE_COLORS[guess]), 4, 0.95, MOTION.stream, add(ORB_CENTRES[guess], ball(i, 0.16)));
+      put(f, i, add(seats[k], ball(i, 0.075)), rgb(SUBTYPE_COLORS[p.subtype]), 2.4, 0.11);
     }
   }
   return f;

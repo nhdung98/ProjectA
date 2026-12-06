@@ -6,8 +6,9 @@ Run from the repository root, after `python -m app.run_analysis` and
     python -m app.export_assets --pipeline PXX
 
 Scores and comparisons come from the team's analysis output. Confusion matrices and intervals are
-tabulated from the submitted predictions with the team's own metric functions. The output holds
-patient-level data and is ignored by Git.
+tabulated from the submitted predictions with the team's own metric functions. Per decision D-13 the
+output holds no patient-level predictions: reliability is a per-subtype aggregate, confusion matrices
+are counts.
 """
 import argparse
 import csv
@@ -22,7 +23,7 @@ from src.p3.stats import pooled_metrics, wilson
 
 from .run_analysis import ANALYSIS
 from .service.loader import MANIFEST, ROOT, sha256_file
-from .service.predict import fingerprint
+from .service.predict import fingerprint, reliability
 
 
 def require(condition, message):
@@ -150,10 +151,6 @@ def main():
             chosen.setdefault(cohort[sample], column)
     columns = [0, 1, *sorted(chosen.values())]
 
-    # {pipeline: {sample: [prediction in repeat 1, 2, 3]}}
-    patients = {name: {sample: group.sort_values("repeat")["predicted_subtype"].tolist()
-                       for sample, group in run["predictions"].groupby("Sample ID")} for name, run in runs.items()}
-
     results = results_document(config, summary, runs, card["labels"], args.pipeline)
     # The model was written by this repository's own `final` command a moment ago.
     results["genesRead"] = genes_read_by(joblib.load(bundle / "model.joblib"), [row[0] for row in body])
@@ -161,11 +158,13 @@ def main():
     assets = ROOT / "app/assets"
     assets.mkdir(parents=True, exist_ok=True)
     compact = dict(separators=(",", ":"), allow_nan=False)
+    # D-13: no patient-level predictions in the distributed assets. The reliability table is the
+    # per-subtype aggregate of the loaded pipeline's held-out predictions; the raw predictions
+    # stay in the team results, never in the app.
     outputs = {
         "genes": ("genes.tsv", "".join(f"{row[0]}\t{row[1]}\n" for row in [header, *body]).encode()),
-        "predictions": ("roundB_predictions.csv", (runs[args.pipeline]["folder"] / "predictions.csv").read_bytes()),
+        "reliability": ("reliability.json", json.dumps(reliability(runs[args.pipeline]["predictions"], card["labels"]), **compact).encode()),
         "results": ("results.json", json.dumps(results, **compact).encode()),
-        "patients": ("patient_predictions.json", json.dumps(patients, **compact).encode()),
         "fingerprints": ("training_fingerprints.json", json.dumps(fingerprints, indent=0).encode()),
         "example": ("example_rsem.tsv", "".join("\t".join(row[c] for c in columns) + "\n" for row in rows).encode()),
     }

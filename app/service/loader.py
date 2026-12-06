@@ -6,9 +6,7 @@ from importlib.metadata import version
 from pathlib import Path
 
 import joblib
-import pandas as pd
 
-from .predict import reliability
 
 ROOT = Path(__file__).resolve().parents[2]
 MANIFEST = "app/assets/app_manifest.json"
@@ -27,7 +25,6 @@ class Bundle:
     fingerprints: dict
     reliability: dict
     results: dict
-    patients: dict
     example: bytes
 
 
@@ -65,11 +62,10 @@ def load_bundle(root=ROOT):
     genes = [tuple(line.split("\t")) for line in file("genes").read_text(encoding="utf-8").split("\n")[1:] if line]
     if not (model.n_features_in_ == len(features) == len(genes)):
         raise BundleError("The model, input_features.txt and genes.tsv disagree about the number of genes")
-    predictions = pd.read_csv(file("predictions"))
-
     def read_json(role):
         return json.loads(file(role).read_text(encoding="utf-8"))
 
+    # D-13: no patient-level predictions are loaded anywhere; reliability is the exported aggregate.
     return Bundle(model=model, card=card, manifest=manifest, genes=genes, fingerprints=read_json("fingerprints"),
-                  reliability=reliability(predictions, card["labels"]), results=read_json("results"),
-                  patients=read_json("patients"), example=file("example").read_bytes())
+                  reliability=read_json("reliability"), results=read_json("results"),
+                  example=file("example").read_bytes())

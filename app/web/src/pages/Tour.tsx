@@ -4,8 +4,8 @@ import type { ReactNode } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import gsap from "gsap";
 import { SplitText } from "gsap/SplitText";
-import { fetchExample, SERVICE_DOWN, usePredictions, useResults } from "../lib/api";
-import type { Predictions, Results } from "../lib/api";
+import { fetchExample, SERVICE_DOWN, useResults } from "../lib/api";
+import type { Results } from "../lib/api";
 import { useCohort } from "../lib/cohort";
 import type { Cohort } from "../lib/cohort";
 import { usePrefersReducedMotion } from "../lib/motion";
@@ -59,12 +59,13 @@ interface Step {
   duration?: number;
 }
 
-function buildSteps(cohort: Cohort, results: Results, predictions: Predictions, sample: Sample, fold: number): Step[] {
+function buildSteps(cohort: Cohort, results: Results, sample: Sample, fold: number): Step[] {
   const points = cohort.points;
   const loaded = results.loadedPipeline;
-  const guesses = predictions[loaded];
-  const wrong = points.filter((p) => guesses[p.id][0] !== p.subtype).length;
+  // D-13: everything below derives from aggregate confusion counts; no per-patient predictions exist here.
   const mfs = results.confusion[loaded]["1"];
+  const repeatMatrix = mfs.matrix;
+  const wrong = repeatMatrix.flat().reduce((sum, n) => sum + n, 0) - repeatMatrix.reduce((sum, row, i) => sum + row[i], 0);
   const mfsIndex = results.labels.indexOf("MFS");
   const best = results.pipelines[0];
   const meta = results.metaSelect.mean;
@@ -84,7 +85,10 @@ function buildSteps(cohort: Cohort, results: Results, predictions: Predictions, 
 
   const stageList = pipelines.find((p) => p.id === loaded)?.stages ?? [];
   const tunnel = scenes.stagePositions(stageList);
-  const share = SUBTYPES.map((code) => points.filter((p) => guesses[p.id][0] === code).length);
+  const share = SUBTYPES.map((code) => {
+    const column = results.labels.indexOf(code);
+    return repeatMatrix.reduce((sum, row) => sum + row[column], 0);
+  });
   const tunnelLabels: StageLabel[] = [
     ...tunnel.stages.map((s, i): StageLabel => {
       const side = i % 2 ? -1 : 1;
@@ -266,14 +270,15 @@ function buildSteps(cohort: Cohort, results: Results, predictions: Predictions, 
       body: (
         <>
           <p>
-            Each stream runs from a patient to the type the model guessed. In the first of three test runs, pipeline {loaded} missed <strong>{wrong}</strong> of {points.length}.
+            Each stream shows how often one type was mistaken for another, pooled — individual outcomes stay private. In the first of three test runs, pipeline {loaded} missed <strong>{wrong}</strong> of{" "}
+            {points.length}.
           </p>
           <p className="tour-stat">
             MFS is the weak spot: found <strong>{mfs.matrix[mfsIndex][mfsIndex]}</strong> of {mfs.perClass.MFS.support}
           </p>
         </>
       ),
-      field: () => scenes.mistakes(points, guesses, 0),
+      field: () => scenes.confusion(points, repeatMatrix, results.labels),
       labels: atOrbs,
       view: { mood: "pearl", layout: "left", size: [3.3, 2.35], sway: 0.5, pitch: 0.12, glow: 0.8 },
       travel: "wave",
@@ -395,7 +400,7 @@ function useIdle() {
   return idle;
 }
 
-function Show({ cohort, results, predictions, sample }: { cohort: Cohort; results: Results; predictions: Predictions; sample: Sample }) {
+function Show({ cohort, results, sample }: { cohort: Cohort; results: Results; sample: Sample }) {
   const reducedMotion = usePrefersReducedMotion();
   const navigate = useNavigate();
   const root = useRef<HTMLDivElement>(null);
@@ -403,7 +408,7 @@ function Show({ cohort, results, predictions, sample }: { cohort: Cohort; result
   const [index, setIndex] = useState(0);
   const [fold, setFold] = useState(1);
   const [auto, setAuto] = useState(false);
-  const steps = useMemo(() => buildSteps(cohort, results, predictions, sample, fold), [cohort, results, predictions, sample, fold]);
+  const steps = useMemo(() => buildSteps(cohort, results, sample, fold), [cohort, results, sample, fold]);
   const count = steps.length;
   const step = steps[Math.min(index, count - 1)];
   const go = useCallback((to: number) => setIndex(Math.max(0, Math.min(count - 1, to))), [count]);
@@ -523,11 +528,10 @@ function Show({ cohort, results, predictions, sample }: { cohort: Cohort; result
 export function Tour() {
   const cohort = useCohort();
   const results = useResults();
-  const predictions = usePredictions();
   const sample = useSample();
-  const failed = cohort.status === "error" || results.status === "down" || predictions.status === "down" || sample === "down";
-  if (cohort.status === "ready" && results.status === "ready" && predictions.status === "ready" && sample && sample !== "down")
-    return <Show cohort={cohort.cohort} results={results.data} predictions={predictions.data} sample={sample} />;
+  const failed = cohort.status === "error" || results.status === "down" || sample === "down";
+  if (cohort.status === "ready" && results.status === "ready" && sample && sample !== "down")
+    return <Show cohort={cohort.cohort} results={results.data} sample={sample} />;
   return (
     <div className="tour tour-wait">
       {failed ? <p role="alert">{cohort.status === "error" ? cohort.message : SERVICE_DOWN}</p> : <p>Loading the presentation…</p>}
