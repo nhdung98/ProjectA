@@ -63,4 +63,3 @@ class PriorShift(ClassifierMixin, BaseEstimator):
         check_is_fitted(self, "estimator_")
         adjusted = self.estimator_.predict_proba(x) * self.priors_ ** (-float(self.alpha))
         return self.classes_[np.argmax(adjusted, axis=1)]
-

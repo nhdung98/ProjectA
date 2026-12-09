@@ -49,3 +49,4 @@ experiments/p3.0/final/
 # Local, unreviewed run of the Round B analysis (see app/run_analysis.py)
 experiments/p3.0/roundB/submitted/
 experiments/p3.0/roundB/analysis/
+*app/web/node_modules

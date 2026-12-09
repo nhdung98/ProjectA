@@ -9,7 +9,7 @@ import pandas as pd
 from .audit import load_config, audit
 import argparse
 
-def prepare(config):
+def prepare(config, *, lineterminator='\r\n'):
     OUT = config['processed_dir']
     EXPRESSION = config['expression_file']
     CLINICAL = config['clinical_file']
@@ -57,7 +57,7 @@ def prepare(config):
                'unmatched_clinical.tsv': unmatched, 'repeated_patient_samples.tsv': repeated}
     for filename, frame in outputs.items():
         # Fixed line endings keep the agreed dataset checksum identical on Windows and macOS.
-        frame.to_csv(OUT / filename, sep='\t', index=False, na_rep='NA', lineterminator='\r\n')
+        frame.to_csv(OUT / filename, sep='\t', index=False, na_rep='NA', lineterminator=lineterminator)
     # Check saved training matrix preserves IDs, feature order, and every expression value.
     saved = pd.read_csv(OUT / 'sarc_merged_six_subtypes.tsv', sep='\t')
     assert saved.columns.tolist() == project.columns.tolist()

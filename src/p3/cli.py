@@ -159,5 +159,3 @@ def main():
     else:
         from .final import final
         final(config, args.pipeline, args.jobs, args.replace, OUTPUT)
-
-
