@@ -1,0 +1,402 @@
+.tour-shell {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  height: 100dvh;
+  background: #080519;
+}
+
+.tour {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  background: radial-gradient(ellipse 75% 85% at 68% 45%, #221a55 0%, #120d30 42%, #080519 78%);
+  /* Text and control colours; a step with a light backdrop swaps them. */
+  --t-ink: var(--on-field);
+  --t-soft: var(--on-field-2);
+  --t-strong: #fff;
+  --t-accent: #ff8fc0;
+  --t-shade: 8, 5, 25;
+  --t-line: rgba(185, 179, 220, 0.32);
+  color: var(--t-ink);
+}
+
+.tour.theme-light {
+  --t-ink: #1d1a3b;
+  --t-soft: #453f6b;
+  --t-strong: #120e2e;
+  --t-accent: #b3235a;
+  --t-shade: 244, 240, 250;
+  --t-line: rgba(45, 32, 96, 0.26);
+}
+
+.tour-canvas {
+  position: absolute;
+  inset: 0;
+}
+
+.tour-canvas > div {
+  position: absolute !important;
+  inset: 0;
+}
+
+.tour-wait {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 1rem;
+  padding: 2rem;
+  text-align: center;
+}
+
+.tour-caption {
+  z-index: 8;
+  position: absolute;
+  top: 50%;
+  left: clamp(1.25rem, 4.5vw, 5rem);
+  width: min(34rem, 38vw);
+  transform: translateY(-56%);
+  isolation: isolate;
+  pointer-events: none;
+  /* Hugs the letters, so it never shows as a shape of its own. */
+  text-shadow:
+    0 0 12px rgba(var(--t-shade), 0.9),
+    0 1px 3px rgba(var(--t-shade), 0.9);
+}
+
+.tour-caption a {
+  pointer-events: auto;
+}
+
+.tour-caption.at-right {
+  left: auto;
+  right: clamp(1.25rem, 4.5vw, 5rem);
+}
+
+.tour-caption.at-top,
+.tour-caption.at-bottom {
+  left: 50%;
+  width: min(64rem, 90vw);
+  transform: translateX(-50%);
+  text-align: center;
+}
+
+.tour-caption.at-top {
+  top: 3.5%;
+}
+
+.tour-caption.at-bottom {
+  top: auto;
+  bottom: 5.25rem;
+}
+
+.tour-caption.at-top h1,
+.tour-caption.at-bottom h1 {
+  font-size: clamp(1.8rem, 3.2vw, 3.4rem);
+}
+
+.tour-caption.at-top .tour-body,
+.tour-caption.at-bottom .tour-body {
+  margin-top: 0.7rem;
+  font-size: clamp(0.95rem, 1.15vw, 1.2rem);
+}
+
+.tour-caption.at-top .tour-body > * + *,
+.tour-caption.at-bottom .tour-body > * + * {
+  margin-top: 0.4rem;
+}
+
+.tour-caption.at-top .tour-body p,
+.tour-caption.at-bottom .tour-body p {
+  max-width: 56rem;
+  margin-inline: auto;
+}
+
+.tour-caption.at-top .tour-actions,
+.tour-caption.at-bottom .tour-actions {
+  justify-content: center;
+}
+
+/* Drag the scene to turn it. */
+.tour-canvas canvas {
+  cursor: grab;
+  touch-action: none;
+}
+
+.tour-canvas canvas:active {
+  cursor: grabbing;
+}
+
+.tour-caption h1 {
+  perspective: 700px;
+  font-size: clamp(2rem, 3.8vw, 4rem);
+  line-height: 1.06;
+  text-wrap: balance;
+}
+
+.tour-body {
+  margin-top: 1.4rem;
+  font-size: clamp(1rem, 1.35vw, 1.35rem);
+  line-height: 1.55;
+  color: var(--t-soft);
+}
+
+.tour-body > * + * {
+  margin-top: 1rem;
+}
+
+.tour-body strong {
+  color: var(--t-strong);
+}
+
+.tour-small {
+  font-size: 0.82em;
+}
+
+.tour-stat {
+  color: var(--t-ink);
+  font-family: var(--serif);
+  font-size: 1.35em;
+}
+
+.tour-stat strong {
+  color: var(--t-accent);
+  font-size: 1.5em;
+  font-weight: 500;
+}
+
+.tour-legend {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.45rem;
+}
+
+.tour-legend li {
+  display: grid;
+  grid-template-columns: 0.8rem 4.6rem 1fr 2.5rem;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.85em;
+}
+
+.tour-legend i {
+  width: 0.8rem;
+  height: 0.8rem;
+  border-radius: 50%;
+}
+
+.tour-legend strong,
+.tour-legend b {
+  color: var(--t-strong);
+}
+
+.tour-legend b {
+  text-align: right;
+}
+
+.tour-label {
+  display: inline-block;
+  padding: 0.12rem 0.55rem;
+  border: 1.5px solid;
+  border-radius: 999px;
+  background: rgba(var(--t-shade), 0.86);
+  color: var(--t-strong);
+  font: 600 0.8rem/1.4 var(--sans);
+  white-space: nowrap;
+}
+
+.tour-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  padding-top: 0.5rem;
+}
+
+.tour-button {
+  display: inline-block;
+  padding: 0.55rem 1rem;
+  border: 1px solid var(--t-line);
+  border-radius: 0.6rem;
+  background: rgba(var(--t-shade), 0.7);
+  color: var(--t-ink);
+  transition: color 0.6s 0.5s, background-color 0.6s 0.5s, border-color 0.6s 0.5s;
+  font: 500 0.9rem/1.3 var(--sans);
+  text-decoration: none;
+  text-shadow: none;
+  cursor: pointer;
+}
+
+.tour-button:hover {
+  border-color: var(--t-strong);
+}
+
+.tour-button.solid {
+  border-color: var(--t-strong);
+  background: var(--t-strong);
+  color: rgb(var(--t-shade));
+}
+
+/* The bottom edge of the screen. The timeline in it appears when the pointer gets there. */
+.tour-timeline {
+  z-index: 9;
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 1.75rem clamp(1.25rem, 4.5vw, 5rem) 0.9rem;
+  background: linear-gradient(to top, rgba(var(--t-shade), 0.82), rgba(var(--t-shade), 0));
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+
+.tour-timeline:hover,
+.tour-timeline:has(:focus-visible) {
+  opacity: 1;
+}
+
+.tour-timeline ol {
+  display: flex;
+  gap: 0.35rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.tour-timeline li {
+  flex: 1;
+}
+
+.tour-timeline button {
+  width: 100%;
+  padding: 0.7rem 0 0;
+  border: 0;
+  background: none;
+  color: var(--t-soft);
+  font: 500 0.7rem/1.3 var(--sans);
+  text-align: left;
+  cursor: pointer;
+}
+
+.tour-timeline button::before {
+  content: "";
+  display: block;
+  height: 3px;
+  margin-bottom: 0.35rem;
+  border-radius: 3px;
+  background: var(--t-line);
+}
+
+.tour-timeline button.seen::before {
+  background: #8e7ff0;
+}
+
+.tour-timeline button[aria-current="step"] {
+  color: var(--t-strong);
+}
+
+.tour-timeline button[aria-current="step"]::before {
+  background: var(--t-accent);
+}
+
+/* Only the current step is named, so thirteen steps fit. */
+.tour-timeline span {
+  display: block;
+  width: 0;
+  min-width: 100%;
+  white-space: nowrap;
+  visibility: hidden;
+}
+
+.tour-timeline button[aria-current="step"] span,
+.tour-timeline button:hover span {
+  visibility: visible;
+}
+
+@media (max-width: 900px) {
+  .tour-timeline span {
+    display: none;
+  }
+}
+
+/* Touch screens cannot hover, so the timeline stays there. */
+@media (hover: none) {
+  .tour-timeline {
+    opacity: 1;
+  }
+}
+
+/* With the mouse at rest, only the scene remains. */
+@media (hover: hover) {
+  .tour.idle,
+  .tour.idle .tour-canvas canvas {
+    cursor: none;
+  }
+}
+
+.tour-label {
+  animation: tour-label-in 0.7s ease both;
+}
+
+@keyframes tour-label-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+.tour-label.quiet {
+  padding: 0 0.25rem;
+  border-width: 1px;
+  background: transparent;
+  font-size: 0.68rem;
+  color: var(--t-soft);
+}
+
+@media (max-width: 900px) {
+  .tour {
+    background: radial-gradient(ellipse 120% 60% at 50% 28%, #221a55 0%, #120d30 45%, #080519 80%);
+  }
+
+  /* On a phone every step reads the same way: picture above, words below. */
+  .tour .tour-caption {
+    top: auto;
+    bottom: 7rem;
+    left: 1.25rem;
+    right: 1.25rem;
+    width: auto;
+    max-height: 48%;
+    overflow-y: auto;
+    transform: none;
+    text-align: left;
+  }
+
+  .tour .tour-caption h1 {
+    font-size: 1.6rem;
+  }
+
+  .tour .tour-caption .tour-body {
+    margin-top: 0.75rem;
+    font-size: 0.92rem;
+  }
+
+  .tour-legend {
+    grid-template-columns: 1fr 1fr;
+    column-gap: 1.5rem;
+  }
+
+  .tour-legend li {
+    grid-template-columns: 0.8rem 1fr 2.5rem;
+  }
+
+  .tour-legend li span {
+    display: none;
+  }
+
+  .tour-button {
+    padding: 0.5rem 0.75rem;
+    font-size: 0.82rem;
+  }
+}

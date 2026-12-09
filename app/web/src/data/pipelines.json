@@ -1,0 +1,591 @@
+[
+ {
+  "id": "P01-MF",
+  "name": "DUMMY most_frequent",
+  "role": "floor",
+  "stages": [
+   {
+    "kind": "model",
+    "label": "Dummy classifier",
+    "detail": "Strategy: most frequent.",
+    "fitted": true
+   }
+  ],
+  "fixed": {},
+  "grid": {}
+ },
+ {
+  "id": "P01-ST",
+  "name": "DUMMY stratified",
+  "role": "floor",
+  "stages": [
+   {
+    "kind": "model",
+    "label": "Dummy classifier",
+    "detail": "Strategy: stratified.",
+    "fitted": true
+   }
+  ],
+  "fixed": {},
+  "grid": {}
+ },
+ {
+  "id": "P02",
+  "name": "R1-REF",
+  "role": "Round 1 reference",
+  "stages": [
+   {
+    "kind": "log",
+    "label": "log2(x + 1)",
+    "detail": "Applied to raw RSEM values.",
+    "fitted": false
+   },
+   {
+    "kind": "filter",
+    "label": "Drop constant genes",
+    "detail": "Zero variance in the training fold.",
+    "fitted": true
+   },
+   {
+    "kind": "scale",
+    "label": "Standardise",
+    "detail": "Mean and variance from the training fold only.",
+    "fitted": true
+   },
+   {
+    "kind": "select",
+    "label": "ANOVA gene selection",
+    "detail": "Keeps the 150 genes with the strongest ANOVA F-score.",
+    "fitted": true
+   },
+   {
+    "kind": "model",
+    "label": "Linear SVM",
+    "detail": "No class weighting.",
+    "fitted": true
+   }
+  ],
+  "fixed": {
+   "select__k": 150
+  },
+  "grid": {
+   "model__C": [
+    0.01,
+    0.1,
+    1,
+    10,
+    100
+   ]
+  }
+ },
+ {
+  "id": "P03",
+  "name": "SVM-BAL",
+  "role": "ablation",
+  "stages": [
+   {
+    "kind": "log",
+    "label": "log2(x + 1)",
+    "detail": "Applied to raw RSEM values.",
+    "fitted": false
+   },
+   {
+    "kind": "filter",
+    "label": "Drop constant genes",
+    "detail": "Zero variance in the training fold.",
+    "fitted": true
+   },
+   {
+    "kind": "scale",
+    "label": "Standardise",
+    "detail": "Mean and variance from the training fold only.",
+    "fitted": true
+   },
+   {
+    "kind": "select",
+    "label": "ANOVA gene selection",
+    "detail": "Keeps the 150 genes with the strongest ANOVA F-score.",
+    "fitted": true
+   },
+   {
+    "kind": "model",
+    "label": "Linear SVM",
+    "detail": "Class weight: balanced.",
+    "fitted": true
+   }
+  ],
+  "fixed": {
+   "select__k": 150
+  },
+  "grid": {
+   "model__C": [
+    0.01,
+    0.1,
+    1,
+    10,
+    100
+   ]
+  }
+ },
+ {
+  "id": "P04",
+  "name": "SVM-BAL-K",
+  "role": "ablation",
+  "stages": [
+   {
+    "kind": "log",
+    "label": "log2(x + 1)",
+    "detail": "Applied to raw RSEM values.",
+    "fitted": false
+   },
+   {
+    "kind": "filter",
+    "label": "Drop constant genes",
+    "detail": "Zero variance in the training fold.",
+    "fitted": true
+   },
+   {
+    "kind": "scale",
+    "label": "Standardise",
+    "detail": "Mean and variance from the training fold only.",
+    "fitted": true
+   },
+   {
+    "kind": "select",
+    "label": "ANOVA gene selection",
+    "detail": "Keeps the top k genes by ANOVA F-score. k is tuned over [100, 150, 500, 1000, 2000].",
+    "fitted": true
+   },
+   {
+    "kind": "model",
+    "label": "Linear SVM",
+    "detail": "Class weight: balanced.",
+    "fitted": true
+   }
+  ],
+  "fixed": {},
+  "grid": {
+   "select__k": [
+    100,
+    150,
+    500,
+    1000,
+    2000
+   ],
+   "model__C": [
+    0.01,
+    0.1,
+    1,
+    10,
+    100
+   ]
+  }
+ },
+ {
+  "id": "P05",
+  "name": "SVM-BAL-MAD",
+  "role": "ablation",
+  "stages": [
+   {
+    "kind": "log",
+    "label": "log2(x + 1)",
+    "detail": "Applied to raw RSEM values.",
+    "fitted": false
+   },
+   {
+    "kind": "filter",
+    "label": "Top 5,000 variable genes",
+    "detail": "Log2 at least 1 in at least 5 training samples, then the 5,000 with the highest MAD.",
+    "fitted": true
+   },
+   {
+    "kind": "scale",
+    "label": "Standardise",
+    "detail": "Mean and variance from the training fold only.",
+    "fitted": true
+   },
+   {
+    "kind": "model",
+    "label": "Linear SVM",
+    "detail": "Class weight: balanced.",
+    "fitted": true
+   }
+  ],
+  "fixed": {},
+  "grid": {
+   "model__C": [
+    0.001,
+    0.01,
+    0.1,
+    1,
+    10,
+    100
+   ]
+  }
+ },
+ {
+  "id": "P06",
+  "name": "LR-L2-BAL",
+  "role": "candidate",
+  "stages": [
+   {
+    "kind": "log",
+    "label": "log2(x + 1)",
+    "detail": "Applied to raw RSEM values.",
+    "fitted": false
+   },
+   {
+    "kind": "filter",
+    "label": "Top 5,000 variable genes",
+    "detail": "Log2 at least 1 in at least 5 training samples, then the 5,000 with the highest MAD.",
+    "fitted": true
+   },
+   {
+    "kind": "scale",
+    "label": "Standardise",
+    "detail": "Mean and variance from the training fold only.",
+    "fitted": true
+   },
+   {
+    "kind": "model",
+    "label": "Logistic regression, L2",
+    "detail": "Class weight: balanced.",
+    "fitted": true
+   }
+  ],
+  "fixed": {},
+  "grid": {
+   "model__C": [
+    0.0001,
+    0.001,
+    0.01,
+    0.1,
+    1,
+    10
+   ]
+  }
+ },
+ {
+  "id": "P07",
+  "name": "LR-EN-BAL",
+  "role": "main candidate",
+  "stages": [
+   {
+    "kind": "log",
+    "label": "log2(x + 1)",
+    "detail": "Applied to raw RSEM values.",
+    "fitted": false
+   },
+   {
+    "kind": "filter",
+    "label": "Top 5,000 variable genes",
+    "detail": "Log2 at least 1 in at least 5 training samples, then the 5,000 with the highest MAD.",
+    "fitted": true
+   },
+   {
+    "kind": "scale",
+    "label": "Standardise",
+    "detail": "Mean and variance from the training fold only.",
+    "fitted": true
+   },
+   {
+    "kind": "model",
+    "label": "Logistic regression, elastic net",
+    "detail": "Class weight: balanced.",
+    "fitted": true
+   }
+  ],
+  "fixed": {},
+  "grid": {
+   "model__l1_ratio": [
+    0.1,
+    0.5,
+    0.9
+   ],
+   "model__C": [
+    0.01,
+    0.1,
+    1
+   ]
+  }
+ },
+ {
+  "id": "P08",
+  "name": "LR-L2-PRIOR",
+  "role": "ablation",
+  "stages": [
+   {
+    "kind": "log",
+    "label": "log2(x + 1)",
+    "detail": "Applied to raw RSEM values.",
+    "fitted": false
+   },
+   {
+    "kind": "filter",
+    "label": "Top 5,000 variable genes",
+    "detail": "Log2 at least 1 in at least 5 training samples, then the 5,000 with the highest MAD.",
+    "fitted": true
+   },
+   {
+    "kind": "scale",
+    "label": "Standardise",
+    "detail": "Mean and variance from the training fold only.",
+    "fitted": true
+   },
+   {
+    "kind": "model",
+    "label": "Logistic regression, L2, prior shift",
+    "detail": "No class weighting.",
+    "fitted": true
+   }
+  ],
+  "fixed": {},
+  "grid": {
+   "model__C": [
+    0.001,
+    0.01,
+    0.1,
+    1,
+    10
+   ],
+   "model__alpha": [
+    0,
+    0.5,
+    1
+   ]
+  }
+ },
+ {
+  "id": "P09",
+  "name": "LR-L2-ANOVA",
+  "role": "candidate",
+  "stages": [
+   {
+    "kind": "log",
+    "label": "log2(x + 1)",
+    "detail": "Applied to raw RSEM values.",
+    "fitted": false
+   },
+   {
+    "kind": "filter",
+    "label": "Keep expressed genes",
+    "detail": "Log2 at least 1 in at least 5 training samples.",
+    "fitted": true
+   },
+   {
+    "kind": "scale",
+    "label": "Standardise",
+    "detail": "Mean and variance from the training fold only.",
+    "fitted": true
+   },
+   {
+    "kind": "select",
+    "label": "ANOVA gene selection",
+    "detail": "Keeps the top k genes by ANOVA F-score. k is tuned over [500, 1000, 2000, 4000].",
+    "fitted": true
+   },
+   {
+    "kind": "model",
+    "label": "Logistic regression, L2",
+    "detail": "Class weight: balanced.",
+    "fitted": true
+   }
+  ],
+  "fixed": {},
+  "grid": {
+   "select__k": [
+    500,
+    1000,
+    2000,
+    4000
+   ],
+   "model__C": [
+    0.001,
+    0.01,
+    0.1,
+    1,
+    10
+   ]
+  }
+ },
+ {
+  "id": "P10",
+  "name": "LR-L2-ANOVA-SMOTE",
+  "role": "negative control",
+  "stages": [
+   {
+    "kind": "log",
+    "label": "log2(x + 1)",
+    "detail": "Applied to raw RSEM values.",
+    "fitted": false
+   },
+   {
+    "kind": "filter",
+    "label": "Keep expressed genes",
+    "detail": "Log2 at least 1 in at least 5 training samples.",
+    "fitted": true
+   },
+   {
+    "kind": "scale",
+    "label": "Standardise",
+    "detail": "Mean and variance from the training fold only.",
+    "fitted": true
+   },
+   {
+    "kind": "select",
+    "label": "ANOVA gene selection",
+    "detail": "Keeps the top k genes by ANOVA F-score. k is tuned over [250, 500, 1000, 2000].",
+    "fitted": true
+   },
+   {
+    "kind": "smote",
+    "label": "SMOTE",
+    "detail": "Synthetic minority samples, training folds only.",
+    "fitted": true
+   },
+   {
+    "kind": "model",
+    "label": "Logistic regression, L2",
+    "detail": "No class weighting.",
+    "fitted": true
+   }
+  ],
+  "fixed": {},
+  "grid": {
+   "select__k": [
+    250,
+    500,
+    1000,
+    2000
+   ],
+   "model__C": [
+    0.001,
+    0.01,
+    0.1,
+    1,
+    10
+   ]
+  }
+ },
+ {
+  "id": "P11",
+  "name": "PAM",
+  "role": "omics baseline",
+  "stages": [
+   {
+    "kind": "log",
+    "label": "log2(x + 1)",
+    "detail": "Applied to raw RSEM values.",
+    "fitted": false
+   },
+   {
+    "kind": "filter",
+    "label": "Top 5,000 variable genes",
+    "detail": "Log2 at least 1 in at least 5 training samples, then the 5,000 with the highest MAD.",
+    "fitted": true
+   },
+   {
+    "kind": "model",
+    "label": "Nearest shrunken centroids (PAM)",
+    "detail": "",
+    "fitted": true
+   }
+  ],
+  "fixed": {},
+  "grid": {
+   "model__shrink_threshold": [
+    4,
+    2,
+    1,
+    0.5,
+    null
+   ]
+  }
+ },
+ {
+  "id": "P12",
+  "name": "RF-BAL",
+  "role": "nonlinear baseline",
+  "stages": [
+   {
+    "kind": "log",
+    "label": "log2(x + 1)",
+    "detail": "Applied to raw RSEM values.",
+    "fitted": false
+   },
+   {
+    "kind": "filter",
+    "label": "Top 5,000 variable genes",
+    "detail": "Log2 at least 1 in at least 5 training samples, then the 5,000 with the highest MAD.",
+    "fitted": true
+   },
+   {
+    "kind": "model",
+    "label": "Random forest, 500 trees",
+    "detail": "Class weight: balanced_subsample.",
+    "fitted": true
+   }
+  ],
+  "fixed": {},
+  "grid": {
+   "model__max_features": [
+    "sqrt",
+    0.01
+   ],
+   "model__min_samples_leaf": [
+    3,
+    1
+   ]
+  }
+ },
+ {
+  "id": "P13",
+  "name": "KNN",
+  "role": "simple baseline",
+  "stages": [
+   {
+    "kind": "log",
+    "label": "log2(x + 1)",
+    "detail": "Applied to raw RSEM values.",
+    "fitted": false
+   },
+   {
+    "kind": "filter",
+    "label": "Keep expressed genes",
+    "detail": "Log2 at least 1 in at least 5 training samples.",
+    "fitted": true
+   },
+   {
+    "kind": "scale",
+    "label": "Standardise",
+    "detail": "Mean and variance from the training fold only.",
+    "fitted": true
+   },
+   {
+    "kind": "select",
+    "label": "ANOVA gene selection",
+    "detail": "Keeps the top k genes by ANOVA F-score. k is tuned over [100, 500].",
+    "fitted": true
+   },
+   {
+    "kind": "model",
+    "label": "k-nearest neighbours",
+    "detail": "",
+    "fitted": true
+   }
+  ],
+  "fixed": {},
+  "grid": {
+   "select__k": [
+    100,
+    500
+   ],
+   "model__n_neighbors": [
+    7,
+    5,
+    3,
+    1
+   ]
+  }
+ }
+]

@@ -75,4 +75,6 @@ Read [data provenance](DATA_SOURCES.md) and the [supplied data notice](DATA_LICE
 
 New to the biology, data, or statistics terms? The [glossary](docs/glossary.md) explains every term used in this repository in plain language.
 
+[Data sources](DATA_SOURCES.md) and [the supplied dataset notice](DATA_LICENSE.txt) document the inputs. Repeated gene records remain separate features; clinical columns are not model inputs. `configs/data.yaml` uses JSON syntax, which is valid YAML. The requirements files pin direct dependencies, not a complete environment lock.
+# cos40005
 Run `.venv/bin/python -m unittest discover -s tests -v` for automated checks. Tests use artificial datasets and temporary folders; they do not launch the complete TCGA batch. [The EDA notebook](notebooks/01_data_exploration.ipynb) requires optional notebook dependencies.
